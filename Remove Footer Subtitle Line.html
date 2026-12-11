@@ -1,0 +1,3823 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sana Aqua — অ্যাকুরিয়াম ও গাপ্পি হাউজ</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Hind Siliguri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Hind Siliguri"', 'Inter', 'sans-serif'],
+            display: ['Inter', '"Hind Siliguri"', 'sans-serif'],
+          },
+          colors: {
+            aqua: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              300: '#7dd3fc',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+              950: '#082f49',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    .classic-title {
+      font-family: 'Inter', '"Hind Siliguri"', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    @keyframes slideRightToLeft {
+      0% {
+        opacity: 0;
+        transform: translateX(28px) scale(0.985);
+      }
+      14% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+      86% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(-28px) scale(0.985);
+      }
+    }
+
+    .hero-slide-anim {
+      animation: slideRightToLeft 4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .admin-edit-highlight {
+      outline: 2px dashed rgba(245, 158, 11, 0.85);
+      outline-offset: 4px;
+      border-radius: 1rem;
+    }
+
+    [contenteditable="true"]:focus {
+      outline: 2px solid #f59e0b;
+      outline-offset: 3px;
+      border-radius: 0.5rem;
+    }
+
+    @keyframes wrongPasswordShake {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(8px); }
+      36% { transform: translateX(-8px); }
+      54% { transform: translateX(6px); }
+      72% { transform: translateX(-6px); }
+      90% { transform: translateX(3px); }
+    }
+
+    .shake-input-anim {
+      animation: wrongPasswordShake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+      border-color: #ef4444 !important;
+    }
+
+    /* Stock out moody spotlight watermark styling */
+    .stockout-media-dim {
+      filter: brightness(0.42) contrast(1.08) saturate(0.75);
+    }
+
+    .stockout-spotlight-glow {
+      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.22) 0%, rgba(2, 6, 23, 0.68) 72%, rgba(2, 6, 23, 0.85) 100%);
+    }
+
+    .stockout-watermark-stamp {
+      transform: rotate(-14deg);
+      letter-spacing: 0.12em;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.75);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col overflow-x-hidden">
+  <!-- Non-blocking Toast Message Box -->
+  <div
+    id="toast-box"
+    class="fixed top-20 right-4 z-[80] hidden max-w-sm rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-4 py-3 shadow-2xl border border-slate-700 dark:border-slate-200 text-xs sm:text-sm font-bold flex items-center gap-2.5"
+    role="status"
+    aria-live="polite"
+  >
+    <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 dark:text-emerald-600 text-base shrink-0"></i>
+    <span id="toast-text"></span>
+  </div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+      <!-- Brand Identity: Sana above Aqua -->
+      <div class="flex items-center gap-2 min-w-0 flex-1">
+        <a href="#top" class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+          <div
+            id="brand-logo-box"
+            onclick="handleLogoEditClick(event)"
+            title="লোগো পরিবর্তন করতে ক্লিক করুন (মালিক)"
+            class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-aqua-600 to-aqua-900 text-white flex items-center justify-center shadow-sm overflow-hidden shrink-0"
+          >
+            <i class="fa-solid fa-fish-fins text-base sm:text-lg text-amber-300"></i>
+            <span class="admin-only-badge hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold items-center justify-center shadow">
+              <i class="fa-solid fa-camera"></i>
+            </span>
+          </div>
+
+          <div class="flex flex-col justify-center min-w-0">
+            <span
+              id="brand-top-display"
+              data-edit-path="brandTop"
+              onblur="handleInlineTextSave(this)"
+              class="classic-title text-base sm:text-xl font-extrabold text-aqua-950 dark:text-white leading-none truncate"
+            >
+              Sana
+            </span>
+            <span
+              id="brand-bottom-display"
+              data-edit-path="brandBottom"
+              onblur="handleInlineTextSave(this)"
+              class="classic-title text-sm sm:text-lg font-extrabold text-aqua-600 dark:text-aqua-400 leading-tight mt-0.5 truncate"
+            >
+              Aqua
+            </span>
+          </div>
+        </a>
+
+        <button
+          id="admin-edit-brand-btn"
+          type="button"
+          onclick="openAdminPanel('socials')"
+          class="hidden px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold cursor-pointer shrink-0"
+        >
+          এডিট
+        </button>
+      </div>
+
+      <!-- Header Action Buttons -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button
+          type="button"
+          onclick="toggleThemeMode()"
+          aria-label="থিম পরিবর্তন"
+          class="p-2 sm:px-3 sm:py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-aqua-500 text-xs sm:text-sm font-bold cursor-pointer transition"
+        >
+          <i id="theme-toggle-icon" class="fa-solid fa-moon"></i>
+        </button>
+
+        <button
+          type="button"
+          onclick="openCartModal()"
+          class="relative px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-aqua-600 hover:bg-aqua-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm cursor-pointer transition"
+        >
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span>কার্ট</span>
+          <span
+            id="cart-count-badge"
+            class="px-1.5 py-0.5 text-[11px] rounded-full bg-amber-400 text-slate-950 font-extrabold"
+          >
+            0
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openProfileModal()"
+          class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border border-aqua-200 dark:border-aqua-800 bg-aqua-50 dark:bg-aqua-950/70 text-aqua-800 dark:text-aqua-200 hover:bg-aqua-100 dark:hover:bg-aqua-900 text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer transition"
+        >
+          <i class="fa-solid fa-user-circle"></i>
+          <span id="ui-profile-btn">প্রোফাইল</span>
+        </button>
+
+        <button
+          id="hidden-admin-panel-btn"
+          type="button"
+          onclick="openAdminPanel('orders')"
+          class="hidden px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold items-center gap-1.5 shadow-sm cursor-pointer transition"
+        >
+          <i class="fa-solid fa-sliders"></i>
+          <span>কন্ট্রোল</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top" class="flex-1">
+    <!-- Hero Slider Section -->
+    <section
+      id="section-hero"
+      data-section-key="hero"
+      ondragover="handleSectionDragOver(event)"
+      ondrop="handleSectionDrop(event, 'hero')"
+      class="relative bg-gradient-to-br from-aqua-950 via-aqua-900 to-slate-950 text-white overflow-hidden border-b border-aqua-800/40"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6">
+        <div class="flex items-center justify-between gap-2 admin-section-bar hidden" data-admin-bar="hero">
+          <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950">
+            হিরো স্লাইডার সেকশন
+          </span>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              draggable="true"
+              ondragstart="handleSectionDragStart(event, 'hero')"
+              ondragend="handleSectionDragEnd()"
+              class="px-2.5 py-1 rounded-lg bg-slate-800 text-amber-300 border border-amber-400/50 text-xs font-bold cursor-move"
+            >
+              <i class="fa-solid fa-up-down-left-right mr-1"></i>ড্র্যাগ
+            </button>
+            <button
+              type="button"
+              onclick="openAdminPanel('hero')"
+              class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold cursor-pointer"
+            >
+              এডিট
+            </button>
+          </div>
+        </div>
+
+        <div class="max-w-3xl space-y-3">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-aqua-800/75 border border-aqua-600/50 text-aqua-100 text-xs sm:text-sm font-semibold">
+            <i class="fa-solid fa-sparkles text-amber-300"></i>
+            <span
+              id="hero-badge-text"
+              data-edit-path="heroBadge"
+              onblur="handleInlineTextSave(this)"
+            >
+              সুস্থ ও রঙিন গাপ্পি ও অ্যাকুরিয়াম সংগ্রহ
+            </span>
+            <button
+              type="button"
+              onclick="openAdminPanel('hero')"
+              class="admin-only-inline hidden px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 text-[11px] font-extrabold cursor-pointer"
+            >
+              এডিট
+            </button>
+          </div>
+
+          <h1
+            id="hero-heading-text"
+            data-edit-path="heroHeading"
+            onblur="handleInlineTextSave(this)"
+            class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight"
+          >
+            অ্যাকুরিয়াম ফিশ ও গাপ্পি — খুলনা ও সারাদেশে ডেলিভারি
+          </h1>
+
+          <p
+            id="hero-subtext-text"
+            data-edit-path="heroSubtext"
+            onblur="handleInlineTextSave(this)"
+            class="text-sm sm:text-base text-aqua-100/90 leading-relaxed"
+          >
+            তাজা ও সুস্থ অ্যাকুরিয়াম ফিশ, গাপ্পি, ট্যাংক ও ফিশ ফুড সহজেই অর্ডার করুন। বিভাগ, জেলা ও উপজেলা বেছে নিয়ে Pathao কুরিয়ার বা বাস ডেলিভারির সঠিক হিসাব দেখুন।
+          </p>
+        </div>
+
+        <div
+          id="hero-showcase-card"
+          onclick="handleHeroSlideClick()"
+          class="rounded-3xl bg-white/10 backdrop-blur border border-white/15 overflow-hidden shadow-2xl cursor-pointer transition hover:border-aqua-400/50"
+        >
+          <div id="hero-slide-content" class="hero-slide-anim"></div>
+
+          <div class="px-4 sm:px-6 py-3 bg-slate-950/60 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-aqua-100">
+            <span class="flex items-center gap-1.5 font-semibold">
+              <i class="fa-solid fa-hand-pointer text-amber-300"></i>
+              <span>স্লাইডে ক্লিক করলে পণ্যটি কার্টে যুক্ত হবে</span>
+            </span>
+            <div class="flex items-center gap-3">
+              <span id="hero-slide-counter" class="font-extrabold text-amber-300">1 / 4</span>
+              <button
+                type="button"
+                onclick="event.stopPropagation(); prevHeroSlide(true);"
+                class="px-3 py-1 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold cursor-pointer"
+              >
+                <i class="fa-solid fa-arrow-left"></i>
+              </button>
+              <button
+                type="button"
+                onclick="event.stopPropagation(); nextHeroSlide(true);"
+                class="px-3 py-1 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold cursor-pointer"
+              >
+                পরবর্তী <i class="fa-solid fa-arrow-right ml-1"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products & Ads Showcase Section -->
+    <section
+      id="products-section"
+      data-section-key="products"
+      ondragover="handleSectionDragOver(event)"
+      ondrop="handleSectionDrop(event, 'products')"
+      class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-6"
+    >
+      <div class="flex items-center justify-between gap-2 admin-section-bar hidden" data-admin-bar="products">
+        <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950">
+          বিজ্ঞাপন ও পণ্য শোকেস সেকশন
+        </span>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            draggable="true"
+            ondragstart="handleSectionDragStart(event, 'products')"
+            ondragend="handleSectionDragEnd()"
+            class="px-2.5 py-1 rounded-lg bg-slate-800 text-amber-300 border border-amber-400/50 text-xs font-bold cursor-move"
+          >
+            <i class="fa-solid fa-up-down-left-right mr-1"></i>ড্র্যাগ
+          </button>
+          <button
+            type="button"
+            onclick="openAdminPanel('products')"
+            class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold cursor-pointer"
+          >
+            + নতুন বিজ্ঞাপন / পণ্য
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-aqua-600 dark:text-aqua-400">
+            ফিচার্ড ক্যাটালগ ও বিজ্ঞাপন
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-0.5">
+            আমাদের মাছ ও অ্যাকুরিয়াম কালেকশন
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+            ম্যাগাজিন শোকেস কার্ড থেকে সরাসরি কার্টে যোগ করুন অথবা ক্যাটাগরি ও দাম অনুযায়ী সাজান
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="category-tabs" class="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              data-cat="all"
+              onclick="setCategoryFilter('all')"
+              class="cat-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-aqua-600 text-white shadow-sm cursor-pointer transition"
+            >
+              সকল পণ্য
+            </button>
+            <button
+              type="button"
+              data-cat="fish"
+              onclick="setCategoryFilter('fish')"
+              class="cat-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-aqua-500 cursor-pointer transition"
+            >
+              মাছ
+            </button>
+            <button
+              type="button"
+              data-cat="food"
+              onclick="setCategoryFilter('food')"
+              class="cat-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-aqua-500 cursor-pointer transition"
+            >
+              মাছের খাবার
+            </button>
+            <button
+              type="button"
+              data-cat="tank"
+              onclick="setCategoryFilter('tank')"
+              class="cat-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-aqua-500 cursor-pointer transition"
+            >
+              অ্যাকুরিয়াম
+            </button>
+          </div>
+
+          <select
+            id="price-sort-select"
+            onchange="setPriceSort(this.value)"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-aqua-500 cursor-pointer"
+          >
+            <option value="default">সাজান: ডিফল্ট</option>
+            <option value="low-high">কম দাম থেকে বেশি দাম</option>
+            <option value="high-low">বেশি দাম থেকে কম দাম</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="products-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- Delivery & About Section -->
+    <section
+      id="section-delivery-about"
+      data-section-key="delivery-about"
+      ondragover="handleSectionDragOver(event)"
+      ondrop="handleSectionDrop(event, 'delivery-about')"
+      class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-10 sm:py-14"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="flex items-center justify-between gap-2 admin-section-bar hidden" data-admin-bar="delivery-about">
+          <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950">
+            ডেলিভারি ও আমাদের সম্পর্কে
+          </span>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              draggable="true"
+              ondragstart="handleSectionDragStart(event, 'delivery-about')"
+              ondragend="handleSectionDragEnd()"
+              class="px-2.5 py-1 rounded-lg bg-slate-800 text-amber-300 border border-amber-400/50 text-xs font-bold cursor-move"
+            >
+              <i class="fa-solid fa-up-down-left-right mr-1"></i>ড্র্যাগ
+            </button>
+            <button
+              type="button"
+              onclick="openAdminPanel('delivery')"
+              class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold cursor-pointer"
+            >
+              এডিট
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="rounded-3xl bg-aqua-50 dark:bg-aqua-950/50 border border-aqua-200 dark:border-aqua-800 p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xl font-extrabold text-aqua-950 dark:text-white flex items-center gap-2">
+                <i class="fa-solid fa-truck-fast text-aqua-600 dark:text-aqua-400"></i>
+                <span>নিরাপদ ডেলিভারি ব্যবস্থা</span>
+              </h3>
+              <button
+                type="button"
+                onclick="openAdminPanel('delivery')"
+                class="admin-only-inline hidden px-2 py-1 rounded-lg bg-amber-400 text-slate-950 text-xs font-extrabold cursor-pointer"
+              >
+                এডিট
+              </button>
+            </div>
+            <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              খুলনা শহর ও আশপাশসহ সারাদেশে অক্সিজেন প্যাকিংয়ে সুস্থ মাছ ও পণ্য পাঠানো হয়। কার্টে গিয়ে বিভাগ, জেলা ও উপজেলা/থানা সিলেক্ট করলেই ডেলিভারি চার্জ ও মোট বিল হিসাব হয়ে যাবে।
+            </p>
+            <div class="pt-1 flex flex-wrap gap-2 text-xs font-bold">
+              <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-aqua-200 dark:border-aqua-800 text-aqua-800 dark:text-aqua-200">
+                খুলনা ভেতরে: <span id="display-rate-khulna">৳৬০</span>
+              </span>
+              <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-aqua-200 dark:border-aqua-800 text-aqua-800 dark:text-aqua-200">
+                খুলনা বিভাগ: <span id="display-rate-division">৳১০০</span>
+              </span>
+              <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-aqua-200 dark:border-aqua-800 text-aqua-800 dark:text-aqua-200">
+                ঢাকা ও অন্যান্য: <span id="display-rate-outside">৳১৩০</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="rounded-3xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                <i class="fa-solid fa-store text-amber-500"></i>
+                <span>Sana Aqua সম্পর্কে</span>
+              </h3>
+              <button
+                type="button"
+                onclick="openAdminPanel('socials')"
+                class="admin-only-inline hidden px-2 py-1 rounded-lg bg-amber-400 text-slate-950 text-xs font-extrabold cursor-pointer"
+              >
+                এডিট
+              </button>
+            </div>
+            <p
+              id="about-us-text"
+              data-edit-path="aboutText"
+              onblur="handleInlineTextSave(this)"
+              class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed"
+            >
+              আমরা যত্নসহকারে বিভিন্ন প্রজাতির গাপ্পি, অ্যাকুরিয়াম ফিশ, মানসম্মত খাবার ও প্রয়োজনীয় সরঞ্জাম সরবরাহ করি। নতুন বা অভিজ্ঞ শৌখিন পালকদের জন্য সঠিক গাইডলাইন ও নির্ভরযোগ্য সেবা দেওয়াই আমাদের মূল লক্ষ্য।
+            </p>
+            <div class="pt-2 flex flex-col gap-2.5 text-xs sm:text-sm font-bold w-full">
+              <a
+                id="social-fb-link"
+                href="https://facebook.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white inline-flex items-center justify-center gap-2 shadow-sm"
+              >
+                <i class="fa-brands fa-facebook text-base"></i>
+                <span>Facebook</span>
+              </a>
+              <a
+                id="social-wa-link"
+                href="https://api.whatsapp.com/send?phone=8801724280187"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white inline-flex items-center justify-center gap-2 shadow-sm"
+              >
+                <i class="fa-brands fa-whatsapp text-base"></i>
+                <span>WhatsApp</span>
+              </a>
+              <a
+                id="social-ig-link"
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full px-4 py-2.5 rounded-xl bg-gradient-to-r from-pink-600 via-rose-500 to-amber-500 hover:opacity-95 text-white inline-flex items-center justify-center gap-2 shadow-sm"
+              >
+                <i class="fa-brands fa-instagram text-base"></i>
+                <span>Instagram</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
+      <p>© <span id="footer-year">2026</span> Sana Aqua — সর্বস্বত্ব সংরক্ষিত।</p>
+    </div>
+  </footer>
+
+  <!-- Floating Sana AI Assistant Button -->
+  <button
+    type="button"
+    onclick="openAiModal()"
+    class="fixed bottom-5 right-5 z-40 px-4 py-3 rounded-2xl bg-gradient-to-r from-aqua-600 to-aqua-800 hover:from-aqua-500 hover:to-aqua-700 text-white font-extrabold text-xs sm:text-sm shadow-2xl border border-aqua-400/40 flex items-center gap-2 cursor-pointer transition"
+  >
+    <i class="fa-solid fa-robot text-amber-300 text-base"></i>
+    <span>Sana AI</span>
+  </button>
+
+  <!-- Persistent Accept All Cookies Banner -->
+  <div
+    id="cookie-consent-banner"
+    class="fixed bottom-5 left-4 right-4 sm:left-6 sm:right-auto z-50 hidden max-w-md rounded-2xl bg-slate-900 text-white border border-slate-700 p-4 shadow-2xl space-y-3"
+  >
+    <div class="flex items-start gap-2.5 text-xs sm:text-sm">
+      <i class="fa-solid fa-cookie-bite text-amber-400 text-lg mt-0.5 shrink-0"></i>
+      <p class="text-slate-200 leading-relaxed">
+        ভালো অভিজ্ঞতা, কার্ট, অর্ডার ও সেশন সংরক্ষণের জন্য এই ওয়েবসাইটে কুকি ও লোকাল স্টোরেজ ব্যবহার করা হয়।
+      </p>
+    </div>
+    <div class="flex items-center justify-end gap-2">
+      <button
+        type="button"
+        onclick="acceptAllCookies()"
+        class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold cursor-pointer transition"
+      >
+        Accept All Cookies
+      </button>
+    </div>
+  </div>
+
+  <!-- 1. Cart & Checkout Modal -->
+  <div id="cart-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs items-center justify-center p-3 sm:p-4">
+    <div
+      id="cart-modal-box"
+      class="bg-white dark:bg-slate-900 rounded-3xl max-w-xl w-full p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-y-auto max-h-[92vh] space-y-4"
+    >
+      <div
+        id="cart-modal-drag-handle"
+        class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3 cursor-move select-none touch-none"
+      >
+        <h3 class="text-lg font-extrabold flex items-center gap-2">
+          <i class="fa-solid fa-bag-shopping text-aqua-600"></i>
+          <span>শপিং কার্ট ও ডেলিভারি হিসাব</span>
+        </h3>
+        <button
+          type="button"
+          onclick="closeModal('cart-modal')"
+          class="text-slate-500 hover:text-rose-500 text-xl cursor-pointer"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="cart-items-list" class="space-y-2.5 max-h-52 overflow-y-auto pr-1"></div>
+
+      <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-4 space-y-3">
+        <div class="flex flex-wrap gap-2">
+          <button
+            type="button"
+            id="method-pathao-btn"
+            onclick="setDeliveryMethod('pathao')"
+            class="flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold bg-aqua-600 text-white cursor-pointer"
+          >
+            Pathao কুরিয়ার
+          </button>
+          <button
+            type="button"
+            id="method-bus-btn"
+            onclick="setDeliveryMethod('bus')"
+            class="flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer"
+          >
+            বাস / পরিবহন
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold mb-1">বিভাগ</label>
+            <select
+              id="loc-division"
+              onchange="handleDivisionChange()"
+              class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700"
+            ></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">জেলা</label>
+            <select
+              id="loc-district"
+              onchange="handleDistrictChange()"
+              class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700"
+            ></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">উপজেলা / থানা</label>
+            <select
+              id="loc-upazila"
+              onchange="updateCartSummary()"
+              class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700"
+            ></select>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-200 dark:border-slate-800 text-xs sm:text-sm space-y-1">
+          <div class="flex justify-between">
+            <span>পণ্যের মূল্য:</span>
+            <span id="cart-subtotal" class="font-bold">৳০</span>
+          </div>
+          <div class="flex justify-between">
+            <span>ডেলিভারি চার্জ (<span id="cart-method-label">Pathao কুরিয়ার</span>):</span>
+            <span id="cart-delivery-fee" class="font-bold text-aqua-600 dark:text-aqua-400">৳০</span>
+          </div>
+          <div class="flex justify-between text-base font-extrabold pt-1 border-t border-slate-200 dark:border-slate-800">
+            <span>সর্বমোট:</span>
+            <span id="cart-grand-total" class="text-emerald-600 dark:text-emerald-400">৳০</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <input
+          id="order-customer-name"
+          type="text"
+          placeholder="আপনার নাম"
+          class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700"
+        />
+        <input
+          id="order-customer-phone"
+          type="tel"
+          placeholder="মোবাইল নাম্বার (যেমন: 017XXXXXXXX)"
+          class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700"
+        />
+        <input
+          id="order-customer-address"
+          type="text"
+          placeholder="বাড়ি/রোড/এলাকার বিস্তারিত ঠিকানা (ঐচ্ছিক)"
+          class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700"
+        />
+        <button
+          type="button"
+          onclick="submitOrder()"
+          class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-lg cursor-pointer transition flex items-center justify-center gap-2"
+        >
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          <span>অর্ডার কনফার্ম করুন ও WhatsApp-এ পাঠান</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Profile / Login Modal -->
+  <div id="profile-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs items-center justify-center p-3 sm:p-4">
+    <div
+      id="profile-modal-box"
+      class="bg-slate-950 text-slate-100 rounded-3xl max-w-lg w-full p-6 sm:p-7 border-2 border-aqua-800 shadow-2xl overflow-y-auto max-h-[92vh] space-y-4"
+    >
+      <div
+        id="profile-modal-drag-handle"
+        class="flex items-center justify-between border-b border-slate-800 pb-3 select-none touch-none"
+      >
+        <h3 class="text-lg font-extrabold flex items-center gap-2 text-white">
+          <i class="fa-solid fa-user-circle text-aqua-400"></i>
+          <span>অ্যাকাউন্ট / প্রোফাইল</span>
+        </h3>
+        <button
+          type="button"
+          onclick="closeModal('profile-modal')"
+          class="text-slate-400 hover:text-rose-400 text-xl cursor-pointer"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="profile-logged-out-view" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-extrabold mb-1 text-slate-200">
+            ইমেইল অথবা মোবাইল নাম্বার
+          </label>
+          <input
+            id="login-identifier"
+            type="text"
+            placeholder="ইমেইল বা 01XXXXXXXXX"
+            class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-900 text-white placeholder:text-slate-400 border border-slate-700 focus:outline-none focus:border-aqua-500"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold mb-1 text-slate-200">
+            পাসওয়ার্ড
+          </label>
+          <div class="relative flex items-center">
+            <input
+              id="login-password"
+              type="password"
+              oninput="updatePasswordStrength(this.value)"
+              onkeydown="if(event.key==='Enter') handleAccountLogin()"
+              placeholder="পাসওয়ার্ড লিখুন"
+              class="w-full pr-11 pl-3.5 py-2.5 rounded-xl text-sm bg-slate-900 text-white placeholder:text-slate-400 border border-slate-700 focus:outline-none focus:border-aqua-500"
+            />
+            <button
+              type="button"
+              onclick="togglePasswordVisibility()"
+              aria-label="পাসওয়ার্ড দেখুন বা লুকান"
+              class="absolute right-2.5 text-slate-300 hover:text-aqua-400 p-1 cursor-pointer"
+            >
+              <i id="toggle-password-icon" class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+
+          <div class="mt-2 space-y-1">
+            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+              <div id="password-strength-bar" class="h-full w-0 transition-all duration-300 bg-rose-500"></div>
+            </div>
+            <p id="password-strength-label" class="text-[11px] font-bold text-slate-300">
+              পাসওয়ার্ডের শক্তি: লিখুন
+            </p>
+          </div>
+        </div>
+
+        <p id="login-error-msg" class="hidden text-xs font-extrabold text-rose-400"></p>
+
+        <button
+          type="button"
+          onclick="handleAccountLogin()"
+          class="w-full py-3 rounded-2xl bg-aqua-600 hover:bg-aqua-700 text-white font-extrabold text-sm shadow-md cursor-pointer transition"
+        >
+          লগইন করুন
+        </button>
+      </div>
+
+      <div id="profile-logged-in-view" class="hidden space-y-4">
+        <div class="rounded-2xl bg-slate-900 p-4 border border-slate-800 space-y-1">
+          <p class="text-xs font-bold text-aqua-400">লগইনকৃত অ্যাকাউন্ট</p>
+          <p id="logged-in-user-id" class="text-sm font-extrabold text-white break-all"></p>
+          <p id="logged-in-role-badge" class="text-xs font-bold text-emerald-400"></p>
+        </div>
+
+        <div id="owner-quick-actions" class="hidden space-y-2">
+          <button
+            type="button"
+            onclick="closeModal('profile-modal'); openAdminPanel('orders');"
+            class="w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm cursor-pointer flex items-center justify-center gap-2"
+          >
+            <i class="fa-solid fa-sliders"></i>
+            <span>মালিক কন্ট্রোল প্যানেল খুলুন</span>
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onclick="handleAccountLogout()"
+          class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm cursor-pointer"
+        >
+          লগআউট
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Owner Control Panel Modal -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs items-center justify-center p-3 sm:p-4">
+    <div
+      id="admin-modal-box"
+      class="bg-white dark:bg-slate-900 rounded-3xl max-w-3xl w-full p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-y-auto max-h-[92vh] space-y-4"
+    >
+      <div
+        id="admin-modal-drag-handle"
+        class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3 cursor-move select-none touch-none"
+      >
+        <h3 class="text-lg font-extrabold flex items-center gap-2">
+          <i class="fa-solid fa-sliders text-amber-500"></i>
+          <span>মালিক কন্ট্রোল প্যানেল</span>
+        </h3>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="toggleWebsiteViewersPanel()"
+            class="px-3 py-1.5 rounded-xl bg-aqua-600 hover:bg-aqua-500 text-white text-xs font-extrabold flex items-center gap-1.5 cursor-pointer"
+          >
+            <i class="fa-solid fa-users-viewfinder"></i>
+            <span>ওয়েবসাইট ভিউয়ার (<span id="viewer-count-badge">0</span>)</span>
+          </button>
+          <button
+            type="button"
+            onclick="closeModal('admin-modal')"
+            class="text-slate-500 hover:text-rose-500 text-xl cursor-pointer"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Website Viewers & Login Credentials Drawer -->
+      <div
+        id="admin-viewers-box"
+        class="hidden rounded-2xl bg-slate-50 dark:bg-slate-950 border border-aqua-300 dark:border-aqua-800 p-3.5 space-y-2"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <h4 class="text-xs sm:text-sm font-extrabold text-aqua-900 dark:text-aqua-200 flex items-center gap-1.5">
+            <i class="fa-solid fa-key"></i>
+            <span>প্রোফাইল ভিউ ও লগইনকৃত জিমেইল / অ্যাকাউন্ট ও পাসওয়ার্ড</span>
+          </h4>
+          <button
+            type="button"
+            onclick="toggleWebsiteViewersPanel(false)"
+            class="text-xs font-bold text-slate-500 hover:text-rose-500 cursor-pointer"
+          >
+            বন্ধ করুন
+          </button>
+        </div>
+        <div id="admin-viewers-list" class="space-y-1.5 max-h-48 overflow-y-auto text-xs"></div>
+      </div>
+
+      <!-- Admin Navigation Tabs -->
+      <div class="flex flex-wrap gap-2 text-xs font-extrabold">
+        <button
+          type="button"
+          id="admin-tab-orders"
+          onclick="switchAdminTab('orders')"
+          class="px-3.5 py-2 rounded-xl bg-aqua-600 text-white cursor-pointer"
+        >
+          অর্ডার
+        </button>
+        <button
+          type="button"
+          id="admin-tab-products"
+          onclick="switchAdminTab('products')"
+          class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 cursor-pointer"
+        >
+          বিজ্ঞাপন ও পণ্য
+        </button>
+        <button
+          type="button"
+          id="admin-tab-delivery"
+          onclick="switchAdminTab('delivery')"
+          class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 cursor-pointer"
+        >
+          ডেলিভারি রেট
+        </button>
+        <button
+          type="button"
+          id="admin-tab-hero"
+          onclick="switchAdminTab('hero')"
+          class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 cursor-pointer"
+        >
+          হিরো টেক্সট
+        </button>
+        <button
+          type="button"
+          id="admin-tab-socials"
+          onclick="switchAdminTab('socials')"
+          class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 cursor-pointer"
+        >
+          About ও সোশ্যাল
+        </button>
+        <button
+          type="button"
+          id="admin-tab-ai"
+          onclick="switchAdminTab('ai')"
+          class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 cursor-pointer"
+        >
+          Sana AI কিওয়ার্ড
+        </button>
+      </div>
+
+      <!-- Tab 1: Orders & Monthly/Delivered/Cancelled Counters -->
+      <div id="admin-panel-orders" class="space-y-3">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="rounded-2xl bg-aqua-50 dark:bg-aqua-950/50 border border-aqua-200 dark:border-aqua-800 p-3">
+            <p class="text-[11px] font-bold text-aqua-700 dark:text-aqua-300">এই মাসের মোট অর্ডার</p>
+            <p id="monthly-total-orders-count" class="text-xl font-extrabold text-aqua-950 dark:text-white mt-0.5">0</p>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 p-3">
+            <p class="text-[11px] font-bold text-emerald-700 dark:text-emerald-300">মোট ডেলিভারি কৃত অর্ডার</p>
+            <p id="delivered-orders-count" class="text-xl font-extrabold text-emerald-900 dark:text-emerald-200 mt-0.5">0</p>
+          </div>
+          <div class="rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 p-3">
+            <p class="text-[11px] font-bold text-rose-700 dark:text-rose-300">ক্যানসেল হওয়া অর্ডার</p>
+            <p id="cancelled-orders-count" class="text-xl font-extrabold text-rose-900 dark:text-rose-200 mt-0.5">0</p>
+          </div>
+          <div class="rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 p-3">
+            <p class="text-[11px] font-bold text-amber-800 dark:text-amber-300">মোট ওয়েবসাইট ভিউ</p>
+            <p id="total-website-views-count" class="text-xl font-extrabold text-amber-950 dark:text-amber-100 mt-0.5">0</p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
+          <span class="font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+            <i class="fa-solid fa-eye text-aqua-600 dark:text-aqua-400"></i>
+            <span>মোট প্রোডাক্ট ভিউ:</span>
+          </span>
+          <span id="total-product-views-count" class="font-extrabold text-sm text-aqua-700 dark:text-aqua-300">0</span>
+        </div>
+
+        <div class="flex items-center justify-between text-xs font-extrabold">
+          <span>মোট সংরক্ষিত অর্ডার (<span id="admin-orders-count">0</span>)</span>
+          <button
+            type="button"
+            onclick="syncAllCloudData(true)"
+            class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer"
+          >
+            ক্লাউড রিফ্রেশ
+          </button>
+        </div>
+        <div id="admin-orders-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- Tab 2: Ads & Products -->
+      <div id="admin-panel-products" class="hidden space-y-4">
+        <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-4 space-y-3">
+          <h4 id="admin-prod-form-title" class="text-sm font-extrabold">নতুন বিজ্ঞাপন / পণ্য যোগ করুন</h4>
+          <input id="editing-prod-id" type="hidden" value="" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">পণ্যের / বিজ্ঞাপনের নাম</label>
+              <input id="new-prod-name" type="text" placeholder="যেমন: Platinum White Guppy Pair" class="w-full px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">বর্তমান দাম (টাকা)</label>
+              <input id="new-prod-price" type="number" min="1" oninput="updateDiscountPreview()" placeholder="250" class="w-full px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">পূর্বের দাম (ঐচ্ছিক ডিসকাউন্টের জন্য)</label>
+              <input id="new-prod-old-price" type="number" min="0" oninput="updateDiscountPreview()" placeholder="যেমন: 320" class="w-full px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" />
+            </div>
+            <div class="flex items-end">
+              <div id="admin-discount-preview-box" class="w-full px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs font-extrabold text-amber-800 dark:text-amber-300">
+                ডিসকাউন্ট: ০% ছাড়
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">ক্যাটাগরি</label>
+              <select id="new-prod-cat" class="w-full px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
+                <option value="fish">মাছ</option>
+                <option value="food">মাছের খাবার</option>
+                <option value="tank">অ্যাকুরিয়াম</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">ছবির URL অথবা গ্যালারি থেকে সিলেক্ট</label>
+              <div class="flex items-center gap-2">
+                <input id="new-prod-image" type="text" placeholder="https://..." class="flex-1 px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" />
+                <label class="px-3 py-2 rounded-xl bg-aqua-600 hover:bg-aqua-700 text-white text-xs font-extrabold cursor-pointer shrink-0">
+                  গ্যালারি
+                  <input id="new-prod-gallery-file" type="file" accept="image/*" onchange="handleGalleryImageSelect(event)" class="hidden" />
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3.5 py-2.5">
+            <div>
+              <p class="text-xs font-extrabold text-slate-900 dark:text-white">স্টক আউট স্ট্যাটাস</p>
+              <p class="text-[11px] text-slate-500">চালু করলে প্রোডাক্টের মাঝখানে অন্ধকার ও হালকা আলোসহ "স্টক আউট" ওয়াটারমার্ক দেখাবে</p>
+            </div>
+            <label class="inline-flex items-center gap-2 text-xs font-extrabold cursor-pointer shrink-0">
+              <input id="new-prod-out-of-stock" type="checkbox" class="w-4 h-4 accent-rose-600 rounded cursor-pointer" />
+              <span class="text-rose-600 dark:text-rose-400">স্টক আউট</span>
+            </label>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">বিবরণ</label>
+            <textarea id="new-prod-desc" rows="2" placeholder="পণ্যের সংক্ষিপ্ত বিবরণ..." class="w-full px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700"></textarea>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              id="save-prod-btn"
+              type="button"
+              onclick="addNewProduct()"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer"
+            >
+              বিজ্ঞাপন সংরক্ষণ করুন
+            </button>
+            <button
+              id="cancel-edit-prod-btn"
+              type="button"
+              onclick="cancelEditProduct()"
+              class="hidden px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs sm:text-sm font-bold cursor-pointer"
+            >
+              বাতিল
+            </button>
+          </div>
+        </div>
+
+        <div id="admin-products-manage-list" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- Tab 3: Delivery Rates -->
+      <div id="admin-panel-delivery" class="hidden space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">খুলনা সদর (টাকা)</label>
+            <input id="admin-rate-khulna" type="number" min="0" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">খুলনা বিভাগ (টাকা)</label>
+            <input id="admin-rate-division" type="number" min="0" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">ঢাকা ও অন্যান্য (টাকা)</label>
+            <input id="admin-rate-outside" type="number" min="0" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700" />
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="saveAdminDeliveryRates()"
+          class="px-4 py-2.5 rounded-xl bg-aqua-600 hover:bg-aqua-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer"
+        >
+          ডেলিভারি রেট সংরক্ষণ করুন
+        </button>
+      </div>
+
+      <!-- Tab 4: Hero Text -->
+      <div id="admin-panel-hero" class="hidden space-y-3">
+        <div>
+          <label class="block text-xs font-bold mb-1">ব্যাজ টেক্সট</label>
+          <input id="admin-hero-badge" type="text" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">মূল শিরোনাম</label>
+          <input id="admin-hero-heading" type="text" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">বিস্তারিত লাইন</label>
+          <textarea id="admin-hero-subtext" rows="2" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700"></textarea>
+        </div>
+        <button
+          type="button"
+          onclick="saveAdminHero()"
+          class="px-4 py-2.5 rounded-xl bg-aqua-600 hover:bg-aqua-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer"
+        >
+          হিরো তথ্য সংরক্ষণ করুন
+        </button>
+      </div>
+
+      <!-- Tab 5: About, Brand Title, Logo & Socials -->
+      <div id="admin-panel-socials" class="hidden space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">উপরের টাইটেল (Sana)</label>
+            <input id="admin-brand-top" type="text" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">নিচের টাইটেল (Aqua)</label>
+            <input id="admin-brand-bottom" type="text" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">কাস্টম লোগো ছবির URL বা গ্যালারি</label>
+          <div class="flex items-center gap-2">
+            <input id="admin-brand-logo-url" type="text" placeholder="https://... অথবা গ্যালারি থেকে সিলেক্ট করুন" class="flex-1 px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700" />
+            <label class="px-3 py-2 rounded-xl bg-aqua-600 hover:bg-aqua-700 text-white text-xs font-extrabold cursor-pointer shrink-0">
+              গ্যালারি
+              <input id="admin-brand-logo-file" type="file" accept="image/*" onchange="handleBrandLogoFileSelect(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">আমাদের সম্পর্কে টেক্সট</label>
+          <textarea id="admin-about-text" rows="3" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">Facebook লিংক</label>
+            <input id="admin-fb-url" type="text" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">WhatsApp লিংক / নাম্বার</label>
+            <input id="admin-wa-url" type="text" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold mb-1">Instagram লিংক</label>
+            <input id="admin-ig-url" type="text" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700" />
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="saveAdminSocials()"
+          class="px-4 py-2.5 rounded-xl bg-aqua-600 hover:bg-aqua-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer"
+        >
+          টাইটেল, লোগো, About ও সোশ্যাল সংরক্ষণ করুন
+        </button>
+      </div>
+
+      <!-- Tab 6: Sana AI Custom Keywords -->
+      <div id="admin-panel-ai" class="hidden space-y-4">
+        <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-4 space-y-3">
+          <h4 class="text-sm font-extrabold text-slate-900 dark:text-white">
+            Sana AI-এর জন্য নতুন কিওয়ার্ড ও উত্তর যোগ করুন
+          </h4>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            কাস্টমার এই কিওয়ার্ড লিখলে Sana AI মানুষের মতো আন্তরিকভাবে উত্তর দেবে এবং গাপ্পি ও প্লান্টে আগ্রহী করবে।
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">কিওয়ার্ড (যেমন: দাম, অফার, guppy)</label>
+              <input
+                id="new-ai-keyword"
+                type="text"
+                placeholder="যেমন: অফার বা দাম"
+                class="w-full px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Sana AI-এর উত্তর</label>
+              <input
+                id="new-ai-reply"
+                type="text"
+                placeholder="যেমন: আমাদের সুস্থ গাপ্পি ও প্লান্ট এখনই কার্টে যোগ করে দেখতে পারেন!"
+                class="w-full px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700"
+              />
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="addAiKeywordRule()"
+            class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer"
+          >
+            কিওয়ার্ড সংরক্ষণ করুন
+          </button>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-200">
+            সংরক্ষিত কিওয়ার্ড তালিকা (<span id="admin-ai-keywords-count">0</span>)
+          </h4>
+          <div id="admin-ai-keywords-list" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. WhatsApp CSP Fallback Modal -->
+  <div id="whatsapp-fallback-modal" class="fixed inset-0 z-[60] hidden bg-slate-950/75 backdrop-blur-xs items-center justify-center p-3 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+        <h3 class="text-base sm:text-lg font-extrabold flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
+          <i class="fa-brands fa-whatsapp text-xl"></i>
+          <span>WhatsApp অর্ডার পাঠান</span>
+        </h3>
+        <button
+          type="button"
+          onclick="closeModal('whatsapp-fallback-modal')"
+          class="text-slate-500 hover:text-rose-500 text-xl cursor-pointer"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+        আপনার অর্ডারটি সংরক্ষিত হয়েছে। WebView-তে সরাসরি লিংক ব্লক হলে নিচের মেসেজটি কপি করে বা সরাসরি WhatsApp খুলে পাঠাতে পারেন:
+      </p>
+
+      <textarea
+        id="whatsapp-fallback-text"
+        rows="7"
+        readonly
+        class="w-full p-3 rounded-2xl text-xs bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-700 focus:outline-none"
+      ></textarea>
+
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <button
+          type="button"
+          onclick="copyWhatsAppFallbackMessage()"
+          class="flex-1 py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold cursor-pointer flex items-center justify-center gap-1.5"
+        >
+          <i class="fa-solid fa-copy"></i>
+          <span>মেসেজ কপি করুন</span>
+        </button>
+        <a
+          id="whatsapp-fallback-direct-link"
+          href="https://api.whatsapp.com/send?phone=8801724280187"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer flex items-center justify-center gap-1.5"
+        >
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          <span>WhatsApp খুলুন</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Sana AI Assistant Modal -->
+  <div id="ai-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs items-center justify-center p-3 sm:p-4">
+    <div
+      id="ai-modal-box"
+      class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4"
+    >
+      <div
+        id="ai-modal-drag-handle"
+        class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3 cursor-move select-none touch-none"
+      >
+        <h3 class="text-lg font-extrabold flex items-center gap-2">
+          <i class="fa-solid fa-robot text-aqua-600"></i>
+          <span>Sana AI অ্যাসিস্ট্যান্ট</span>
+        </h3>
+        <button
+          type="button"
+          onclick="closeModal('ai-modal')"
+          class="text-slate-500 hover:text-rose-500 text-xl cursor-pointer"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="ai-chat-log" class="space-y-2.5 max-h-64 overflow-y-auto p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm">
+        <div class="p-2.5 rounded-xl bg-aqua-100 dark:bg-aqua-900/60 text-aqua-950 dark:text-aqua-100 font-medium leading-relaxed">
+          আসসালামু আলাইকুম! আমি Sana AI। গাপ্পি মাছ, অ্যাকোয়াটিক প্লান্ট, যত্ন, খুলনা বা বাইরের ডেলিভারি কিংবা অর্ডার নিয়ে যেকোনো প্রশ্ন করুন—বাংলা, বাংলিশ বা ইংরেজিতে নির্দ্বিধায় কথা বলতে পারেন। আজ আপনার ট্যাংক বা গাপ্পি নিয়ে কীভাবে সাহায্য করতে পারি?
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <input
+          id="ai-prompt-input"
+          type="text"
+          onkeydown="if(event.key==='Enter') sendAiPrompt()"
+          placeholder="বাংলা, বাংলিশ বা ইংরেজিতে লিখুন..."
+          class="flex-1 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700"
+        />
+        <button
+          type="button"
+          onclick="sendAiPrompt()"
+          class="px-4 py-2.5 rounded-xl bg-aqua-600 hover:bg-aqua-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer"
+        >
+          পাঠান
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const OWNER_EMAILS = ['sakibuul.me@gmail.com', 'sanaaqua.bd@gmail.com'];
+    const OWNER_PASSWORD = 'Sakib01733';
+    const DEFAULT_WHATSAPP_NUMBER = '8801724280187';
+    // Firebase Realtime Database endpoint
+    const FIREBASE_DB_URL = 'https://sana-aqua-default-rtdb.firebaseio.com';
+    const FIREBASE_ORDERS_URL = `${FIREBASE_DB_URL}/orders.json`;
+    const FIREBASE_PRODUCTS_URL = `${FIREBASE_DB_URL}/products.json`;
+    const FIREBASE_AI_KEYWORDS_URL = `${FIREBASE_DB_URL}/aiKeywords.json`;
+    const FIREBASE_SITE_CONFIG_URL = `${FIREBASE_DB_URL}/siteConfig.json`;
+    const FIREBASE_VIEWERS_URL = `${FIREBASE_DB_URL}/viewers.json`;
+    const FIREBASE_ANALYTICS_URL = `${FIREBASE_DB_URL}/analytics.json`;
+
+    const STORAGE_KEYS = {
+      theme: 'sana_theme',
+      cookies: 'sana_cookies_accepted',
+      orders: 'sana_orders_v1',
+      products: 'sana_products_v1',
+      viewers: 'sana_viewers_v1',
+      ownerSession: 'sana_owner_session_v1',
+      siteConfig: 'sana_site_config_v1',
+      aiKeywords: 'sana_ai_keywords_v1',
+      analytics: 'sana_analytics_v1',
+    };
+
+    function escapeHtmlText(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function sanitizeSafeUrl(url, fallback = '') {
+      const val = String(url || '').trim();
+      if (!val) return fallback;
+      if (val.startsWith('https://') || val.startsWith('http://') || val.startsWith('data:image/')) {
+        return val;
+      }
+      return fallback;
+    }
+
+    function isOwnerAccount(email) {
+      const clean = String(email || '').trim().toLowerCase();
+      return OWNER_EMAILS.some((e) => e.toLowerCase() === clean);
+    }
+
+    function requireOwnerAccess() {
+      if (!state.isOwner || !isOwnerAccount(state.user)) {
+        state.isOwner = false;
+        showToast('শুধুমাত্র মালিক অ্যাকাউন্ট থেকে এই কাজ করা যাবে।', true);
+        return false;
+      }
+      return true;
+    }
+
+    // Full 8 Divisions with Districts and Upazilas/Thanas
+    const BD_LOCATIONS = {
+      'খুলনা': {
+        'খুলনা': ['খুলনা সদর থানা', 'সোনাডাঙ্গা মডেল থানা', 'খালিশপুর থানা', 'দৌলতপুর থানা', 'খান জাহান আলী থানা', 'আড়ংঘাটা থানা', 'হরিণটানা থানা', 'লবণচরা থানা', 'রূপসা', 'তেরখাদা', 'ডুমুরিয়া', 'বটিয়াঘাটা', 'দাকোপ', 'কয়রা', 'পাইকগাছা', 'ফুলতলা', 'দিঘলিয়া'],
+        'যশোর': ['কোতোয়ালী মডেল থানা (যশোর)', 'বেনাপোল পোর্ট থানা', 'অভয়নগর থানা', 'মনিরামপুর থানা', 'কেশবপুর থানা', 'ঝিকরগাছা থানা', 'শার্শা থানা', 'চৌগাছা থানা', 'বাঘারপাড়া', 'যশোর সদর', 'ঝিকরগাছা', 'শার্শা', 'চৌগাছা', 'মনিরামপুর', 'কেশবপুর', 'অভয়নগর', 'বাঘারপাড়া'],
+        'সাতক্ষীরা': ['সাতক্ষীরা সদর থানা', 'কলরোয়া থানা', 'তালা থানা', 'দেবহাটা থানা', 'কালীগঞ্জ থানা', 'আশাশুনি থানা', 'শ্যামনগর থানা', 'সাতক্ষীরা সদর', 'কলরোয়া', 'তালা', 'দেবহাটা', 'কালীগঞ্জ', 'আশাশুনি', 'শ্যামনগর'],
+        'বাগেরহাট': ['বাগেরহাট মডেল থানা', 'কচুয়া থানা', 'মোল্লাহাট থানা', 'ফকিরহাট থানা', 'রামপাল থানা', 'মোংলা থানা', 'মোড়েলগঞ্জ থানা', 'শরণখোলা থানা', 'চিতলমারী থানা', 'বাগেরহাট সদর', 'কচুয়া', 'মোল্লাহাট', 'ফকিরহাট', 'রামপাল', 'মোংলা', 'মোড়েলগঞ্জ', 'শরণখোলা', 'চিতলমারী'],
+        'কুষ্টিয়া': ['কুষ্টিয়া মডেল থানা', 'ইসলামী বিশ্ববিদ্যালয় থানা', 'কুমারখালী থানা', 'খোকসা থানা', 'মিরপুর থানা', 'ভেড়ামারা থানা', 'দৌলতপুর থানা', 'কুষ্টিয়া সদর', 'কুমারখালী', 'খোকসা', 'মিরপুর', 'ভেড়ামারা', 'দৌলতপুর'],
+        'ঝিনাইদহ': ['ঝিনাইদহ সদর থানা', 'শৈলকূপা থানা', 'হরিণাকুণ্ডু থানা', 'কালীগঞ্জ থানা', 'কোটচাঁদপুর থানা', 'মহেশপুর থানা', 'ঝিনাইদহ সদর', 'শৈলকূপা', 'হরিণাকুণ্ডু', 'কালীগঞ্জ', 'কোটচাঁদপুর', 'মহেশপুর'],
+        'চুয়াডাঙ্গা': ['চুয়াডাঙ্গা সদর থানা', 'আলমডাঙ্গা থানা', 'দামুড়হুদা থানা', 'জীবননগর থানা', 'দর্শনা থানা', 'চুয়াডাঙ্গা সদর', 'আলমডাঙ্গা', 'দামুড়হুদা', 'জীবননগর'],
+        'মাগুরা': ['মাগুরা সদর থানা', 'শ্রীপুর থানা', 'শালিখা থানা', 'মহম্মদপুর থানা', 'মাগুরা সদর', 'শ্রীপুর', 'শালিখা', 'মহম্মদপুর'],
+        'নড়াইল': ['নড়াইল সদর থানা', 'লোহাগড়া থানা', 'কালিয়া থানা', 'নড়াগাতী থানা', 'নড়াইল সদর', 'লোহাগড়া', 'কালিয়া'],
+        'মেহেরপুর': ['মেহেরপুর সদর থানা', 'মুজিবনগর থানা', 'গাংনী থানা', 'মেহেরপুর সদর', 'মুজিবনগর', 'গাংনী'],
+      },
+      'ঢাকা': {
+        'ঢাকা': ['মিরপুর মডেল থানা', 'উত্তরা পশ্চিম থানা', 'উত্তরা পূর্ব থানা', 'ধানমন্ডি মডেল থানা', 'গুলশান থানা', 'বনানী থানা', 'মোহাম্মদপুর থানা', 'তেজগাঁও থানা', 'রমনা মডেল থানা', 'মতিঝিল থানা', 'যাত্রাবাড়ী থানা', 'সবুজবাগ থানা', 'খিলগাঁও থানা', 'শাহবাগ থানা', 'ক্যান্টনমেন্ট থানা', 'দক্ষিণখান থানা', 'উত্তরখান থানা', 'তুরাগ থানা', 'খিলক্ষেত থানা', 'ভাটারা থানা', 'বাড্ডা থানা', 'রামপুরা থানা', 'হাতিরঝিল থানা', 'কামরাঙ্গীরচর থানা', 'লালবাগ থানা', 'চকবাজার মডেল থানা', 'কোতোয়ালী থানা (ঢাকা)', 'সূত্রাপুর থানা', 'ওয়ারী থানা', 'গেন্ডারিয়া থানা', 'ডেমরা থানা', 'শেরেবাংলা নগর থানা', 'আদাবর থানা', 'দারুস সালাম থানা', 'শাহআলী থানা', 'কাফরুল থানা', 'হাজারীবাগ থানা', 'সাভার', 'কেরানীগঞ্জ', 'ধামরাই', 'দোহার', 'নবাবগঞ্জ'],
+        'গাজীপুর': ['গাজীপুর সদর থানা', 'টঙ্গী পূর্ব থানা', 'টঙ্গী পশ্চিম থানা', 'কালিয়াকৈর থানা', 'কাপাসিয়া থানা', 'শ্রীপুর থানা', 'কালীগঞ্জ থানা', 'জয়দেবপুর থানা', 'কোনাবাড়ী থানা', 'কাশিমপুর থানা', 'বাসন থানা', 'পুবাইল থানা', 'গাছা থানা', 'গাজীপুর সদর', 'কালিয়াকৈর', 'কাপাসিয়া', 'শ্রীপুর', 'কালীগঞ্জ'],
+        'নারায়ণগঞ্জ': ['নারায়ণগঞ্জ সদর মডেল থানা', 'ফতুল্লা মডেল থানা', 'সিদ্ধিরগঞ্জ থানা', 'বন্দর থানা', 'সোনারগাঁও থানা', 'রূপগঞ্জ থানা', 'আড়াইহাজার থানা', 'নারায়ণগঞ্জ সদর', 'আড়াইহাজার', 'সোনারগাঁও', 'বন্দর', 'রূপগঞ্জ'],
+        'মানিকগঞ্জ': ['মানিকগঞ্জ সদর থানা', 'সিংগাইর থানা', 'শিবালয় থানা', 'ঘিওর থানা', 'দৌলতপুর থানা', 'হরিরামপুর থানা', 'সাটুরিয়া থানা', 'মানিকগঞ্জ সদর', 'সিংগাইর', 'শিবালয়', 'ঘিওর', 'দৌলতপুর', 'হরিরামপুর', 'সাটুরিয়া'],
+        'মুন্সীগঞ্জ': ['মুন্সীগঞ্জ সদর থানা', 'লৌহজং থানা', 'শ্রীনগর থানা', 'সিরাজদীখান থানা', 'টঙ্গীবাড়ী থানা', 'গজারিয়া থানা', 'মুন্সীগঞ্জ সদর', 'লৌহজং', 'শ্রীনগর', 'সিরাজদীখান', 'টঙ্গীবাড়ী', 'গজারিয়া'],
+        'নরসিংদী': ['নরসিংদী মডেল থানা', 'পলাশ থানা', 'বেলাবো থানা', 'মনোহরদী থানা', 'শিবপুর থানা', 'রায়পুরা থানা', 'মাধবদী থানা', 'নরসিংদী সদর', 'পলাশ', 'বেলাবো', 'মনোহরদী', 'শিবপুর', 'রায়পুরা'],
+        'টাঙ্গাইল': ['টাঙ্গাইল সদর থানা', 'ঘাটাইল থানা', 'কালিহাতী থানা', 'নাগরপুর থানা', 'মির্জাপুর থানা', 'মধুপুর থানা', 'সখিপুর থানা', 'গোপালপুর থানা', 'দেলদুয়ার থানা', 'বাসাইল থানা', 'ভূঞাপুর থানা', 'ধনবাড়ী থানা', 'টাঙ্গাইল সদর', 'ঘাটাইল', 'কালিহাতী', 'নাগরপুর', 'মির্জাপুর', 'মধুপুর', 'সখিপুর', 'গোপালপুর', 'দেলদুয়ার', 'বাসাইল', 'ভূঞাপুর', 'ধনবাড়ী'],
+        'কিশোরগঞ্জ': ['কিশোরগঞ্জ মডেল থানা', 'হোসেনপুর থানা', 'করিমগঞ্জ থানা', 'তাড়াইল থানা', 'পাকুন্দিয়া থানা', 'কটিয়াদী থানা', 'কুলিয়ারচর থানা', 'ভৈরব থানা', 'বাজিতপুর থানা', 'নিকলী থানা', 'মিঠামইন থানা', 'অষ্টগ্রাম থানা', 'ইটনা থানা', 'কিশোরগঞ্জ সদর', 'হোসেনপুর', 'করিমগঞ্জ', 'তাড়াইল', 'পাকুন্দিয়া', 'কটিয়াদী', 'কুলিয়ারচর', 'ভৈরব', 'বাজিতপুর', 'নিকলী', 'মিঠামইন', 'অষ্টগ্রাম', 'ইটনা'],
+        'ফরিদপুর': ['কোতোয়ালী থানা (ফরিদপুর)', 'মধুখালী থানা', 'বোয়ালমারী থানা', 'আলফাডাঙ্গা থানা', 'ভাঙ্গা থানা', 'সদরপুর থানা', 'চরভদ্রাসন থানা', 'নগরকান্দা থানা', 'সালথা থানা', 'ফরিদপুর সদর', 'মধুখালী', 'বোয়ালমারী', 'আলফাডাঙ্গা', 'ভাঙ্গা', 'সদরপুর', 'চরভদ্রাসন', 'নগরকান্দা', 'সালথা'],
+        'গোপালগঞ্জ': ['গোপালগঞ্জ সদর থানা', 'কাশিয়ানী থানা', 'মুকসুদপুর থানা', 'কোটালীপাড়া থানা', 'টুঙ্গিপাড়া থানা', 'গোপালগঞ্জ সদর', 'কাশিয়ানী', 'মুকসুদপুর', 'কোটালীপাড়া', 'টুঙ্গিপাড়া'],
+        'মাদারীপুর': ['মাদারীপুর সদর থানা', 'শিবচর থানা', 'কালকিনি থানা', 'রাজৈর থানা', 'ডাসার থানা', 'মাদারীপুর সদর', 'শিবচর', 'কালকিনি', 'রাজৈর', 'ডাসার'],
+        'রাজবাড়ী': ['রাজবাড়ী সদর থানা', 'গোয়ালন্দ ঘাট থানা', 'পাংশা থানা', 'বালিয়াকান্দি থানা', 'কালুখালী থানা', 'রাজবাড়ী সদর', 'গোয়ালন্দ', 'পাংশা', 'বালিয়াকান্দি', 'কালুখালী'],
+        'শরীয়তপুর': ['পালং মডেল থানা (শরীয়তপুর)', 'নড়িয়া থানা', 'ভেদরগঞ্জ থানা', 'ডামুড্যা থানা', 'গোসাইরহাট থানা', 'জাজিরা থানা', 'সখিপুর থানা (শরীয়তপুর)', 'শরীয়তপুর সদর', 'নড়িয়া', 'ভেদরগঞ্জ', 'ডামুড্যা', 'গোসাইরহাট', 'জাজিরা'],
+      },
+      'চট্টগ্রাম': {
+        'চট্টগ্রাম': ['কোতোয়ালী থানা (চট্টগ্রাম)', 'পাঁচলাইশ মডেল থানা', 'চকবাজার থানা (চট্টগ্রাম)', 'বাকলিয়া থানা', 'হালিশহর থানা', 'পতেঙ্গা মডেল থানা', 'ডবলমুরিং মডেল থানা', 'পাহাড়তলী থানা', 'খুলশী থানা', 'বায়েজিদ বোস্তামী থানা', 'সদরঘাট থানা', 'চান্দগাঁও থানা', 'ইপিজেড থানা', 'কর্ণফুলী থানা', 'রাঙ্গুনিয়া', 'রাউজান', 'ফটিকছড়ি', 'হাটহাজারী', 'মীরসরাই', 'সীতাকুণ্ড', 'সন্দ্বীপ', 'বাঁশখালী', 'আনোয়ারা', 'চন্দনাইশ', 'সাতকানিয়া', 'লোহাগাড়া', 'পটিয়া', 'বোয়ালখালী', 'কর্ণফুলী'],
+        'কক্সবাজার': ['কক্সবাজার সদর মডেল থানা', 'রামু থানা', 'উখিয়া থানা', 'টেকনাফ মডেল থানা', 'চকরিয়া থানা', 'পেকুয়া থানা', 'মহেশখালী থানা', 'কুতুবদিয়া থানা', 'ঈদগাঁও থানা', 'কক্সবাজার সদর', 'রামু', 'উখিয়া', 'টেকনাফ', 'চকরিয়া', 'পেকুয়া', 'মহেশখালী', 'কুতুবদিয়া'],
+        'কুমিল্লা': ['কোতোয়ালী মডেল থানা (কুমিল্লা)', 'কুমিল্লা সদর দক্ষিণ মডেল থানা', 'বরুড়া থানা', 'চান্দিনা থানা', 'দাউদকান্দি মডেল থানা', 'লাকসাম থানা', 'মনোহরগঞ্জ থানা', 'মুরাদনগর থানা', 'হোমনা থানা', 'তিতাস থানা', 'মেঘনা থানা', 'নাঙ্গলকোট থানা', 'বুড়িচং থানা', 'ব্রাহ্মণপাড়া থানা', 'দেবিদ্বার থানা', 'চৌদ্দগ্রাম থানা', 'লালমাই থানা', 'কুমিল্লা সদর', 'কুমিল্লা সদর দক্ষিণ', 'বরুড়া', 'চান্দিনা', 'দাউদকান্দি', 'লাকসাম', 'মনোহরগঞ্জ', 'মুরাদনগর', 'হোমনা', 'তিতাস', 'মেঘনা', 'নাঙ্গলকোট', 'বুড়িচং', 'ব্রাহ্মণপাড়া', 'দেবিদ্বার', 'চৌদ্দগ্রাম', 'লালমাই'],
+        'ব্রাহ্মণবাড়িয়া': ['ব্রাহ্মণবাড়িয়া সদর মডেল থানা', 'আশুগঞ্জ থানা', 'সরাইল থানা', 'নবীনগর থানা', 'বাঞ্ছারামপুর থানা', 'কসবা থানা', 'আখাউড়া থানা', 'নাসিরনগর থানা', 'বিজয়নগর থানা', 'ব্রাহ্মণবাড়িয়া সদর', 'আশুগঞ্জ', 'সরাইল', 'নবীনগর', 'বাঞ্ছারামপুর', 'কসবা', 'আখাউড়া', 'নাসিরনগর', 'বিজয়নগর'],
+        'চাঁদপুর': ['চাঁদপুর সদর মডেল থানা', 'হাজীগঞ্জ থানা', 'কচুয়া থানা', 'মতলব উত্তর থানা', 'মতলব দক্ষিণ থানা', 'শাহরাস্তি থানা', 'ফরিদগঞ্জ থানা', 'হাইমচর থানা', 'চাঁদপুর সদর', 'হাজীগঞ্জ', 'কচুয়া', 'মতলব উত্তর', 'মতলব দক্ষিণ', 'শাহরাস্তি', 'ফরিদগঞ্জ', 'হাইমচর'],
+        'ফেনী': ['ফেনী মডেল থানা', 'সোনাগাজী মডেল থানা', 'দাগনভূঞা থানা', 'ছাগলনাইয়া থানা', 'পরশুরাম থানা', 'ফুলগাজী থানা', 'ফেনী সদর', 'সোনাগাজী', 'দাগনভূঞা', 'ছাগলনাইয়া', 'পরশুরাম', 'ফুলগাজী'],
+        'নোয়াখালী': ['সুধারাম মডেল থানা', 'বেগমগঞ্জ মডেল থানা', 'চাটখিল থানা', 'সেনবাগ থানা', 'সোনাইমুড়ী থানা', 'কোম্পানীগঞ্জ থানা', 'কবিরহাট থানা', 'হাতীয়া থানা', 'চরজব্বার থানা', 'নোয়াখালী সদর', 'বেগমগঞ্জ', 'চাটখিল', 'সেনবাগ', 'সোনাইমুড়ী', 'কোম্পানীগঞ্জ', 'কবিরহাট', 'হাতীয়া', 'সুবর্ণচর'],
+        'লক্ষ্মীপুর': ['লক্ষ্মীপুর সদর থানা', 'রায়পুর থানা', 'রামগঞ্জ থানা', 'রামগতি থানা', 'কমলনগর থানা', 'চন্দ্রগঞ্জ থানা', 'লক্ষ্মীপুর সদর', 'রায়পুর', 'রামগঞ্জ', 'রামগতি', 'কমলনগর'],
+        'রাঙ্গামাটি': ['কোতোয়ালী থানা (রাঙ্গামাটি)', 'কাপ্তাই থানা', 'রাজস্থলী থানা', 'বিলাইছড়ি থানা', 'লংগদু থানা', 'নানিয়ারচর থানা', 'বরকল থানা', 'বাঘাইছড়ি থানা', 'সাজেক থানা', 'রাঙ্গামাটি সদর', 'কাপ্তাই', 'রাজস্থলী', 'বিলাইছড়ি', 'লংগদু', 'নানিয়ারচর', 'বরকল', 'বাঘাইছড়ি', 'জুরাছড়ি'],
+        'খাগড়াছড়ি': ['খাগড়াছড়ি সদর থানা', 'দীঘিনালা থানা', 'পানছড়ি থানা', 'মহালছড়ি থানা', 'লক্ষ্মীছড়ি থানা', 'মাটিরাঙ্গা থানা', 'মানিকছড়ি থানা', 'রামগড় থানা', 'গুইমারা থানা', 'খাগড়াছড়ি সদর', 'দীঘিনালা', 'পানছড়ি', 'মহালছড়ি', 'লক্ষ্মীছড়ি', 'মাটিরাঙ্গা', 'মানিকছড়ি', 'রামগড়', 'গুইমারা'],
+        'বান্দরবান': ['বান্দরবান সদর থানা', 'রোয়াংছড়ি থানা', 'রুমা থানা', 'থানচি থানা', 'লামা থানা', 'আলীকদম থানা', 'নাইক্ষ্যংছড়ি থানা', 'বান্দরবান সদর', 'রোয়াংছড়ি', 'রুমা', 'থানচি', 'লামা', 'আলীকদম', 'নাইক্ষ্যংছড়ি'],
+      },
+      'রাজশাহী': {
+        'রাজশাহী': ['বোয়ালিয়া মডেল থানা', 'রাজপাড়া থানা', 'মতিহার থানা', 'শাহমখদুম থানা', 'কাশিয়াডাঙ্গা থানা', 'চন্দ্রিমা থানা', 'কাটাখালী থানা', 'বেলপুকুর থানা', 'এয়ারপোর্ট থানা (রাজশাহী)', 'দামকুড়া থানা', 'কর্ণহার থানা', 'পবা', 'গোদাগাড়ী', 'তানোর', 'মোহনপুর', 'বাগমারা', 'দুর্গাপুর', 'পুঠিয়া', 'চারঘাট', 'বাঘা'],
+        'বগুড়া': ['বগুড়া সদর থানা', 'শাজাহানপুর থানা', 'শেরপুর থানা', 'ধুনট থানা', 'নন্দীগ্রাম থানা', 'কাহালু থানা', 'দুপচাঁচিয়া থানা', 'আদমদীঘি থানা', 'গাবতলী থানা', 'সোনাতলা থানা', 'সারিয়াকান্দি থানা', 'শিবগঞ্জ থানা', 'বগুড়া সদর', 'শাজাহানপুর', 'শেরপুর', 'ধুনট', 'নন্দীগ্রাম', 'কাহালু', 'দুপচাঁচিয়া', 'আদমদীঘি', 'গাবতলী', 'সোনাতলা', 'সারিয়াকান্দি', 'শিবগঞ্জ'],
+        'পাবনা': ['পাবনা সদর থানা', 'ঈশ্বরদী থানা', 'আটঘরিয়া থানা', 'চাটমোহর থানা', 'ভাঙ্গুড়া থানা', 'ফরিদপুর থানা (পাবনা)', 'সাঁথিয়া থানা', 'সুজানগর থানা', 'বেড়া থানা', 'আমিনপুর থানা', 'আতাইকুলা থানা', 'পাবনা সদর', 'ঈশ্বরদী', 'আটঘরিয়া', 'চাটমোহর', 'ভাঙ্গুড়া', 'ফরিদপুর', 'সাঁথিয়া', 'সুজানগর', 'বেড়া'],
+        'সিরাজগঞ্জ': ['সিরাজগঞ্জ সদর থানা', 'কামারখন্দ থানা', 'রায়গঞ্জ থানা', 'তাড়াশ থানা', 'উল্লাপাড়া থানা', 'শাহজাদপুর থানা', 'চৌহালী থানা', 'বেলকুচি থানা', 'কাজীপুর থানা', 'বঙ্গবন্ধু সেতু পশ্চিম থানা', 'সলঙ্গা থানা', 'এনায়েতপুর থানা', 'সিরাজগঞ্জ সদর', 'কামারখন্দ', 'রায়গঞ্জ', 'তাড়াশ', 'উল্লাপাড়া', 'শাহজাদপুর', 'চৌহালী', 'বেলকুচি', 'কাজীপুর'],
+        'নওগাঁ': ['নওগাঁ সদর মডেল থানা', 'রানীনগর থানা', 'আত্রাই থানা', 'বদলগাছী থানা', 'মহাদেবপুর থানা', 'পত্নীতলা থানা', 'ধামইরহাট থানা', 'সাপাহার থানা', 'পোরশা থানা', 'নিয়ামতপুর থানা', 'মান্দা থানা', 'নওগাঁ সদর', 'রানীনগর', 'আত্রাই', 'বদলগাছী', 'মহাদেবপুর', 'পত্নীতলা', 'ধামইরহাট', 'সাপাহার', 'পোরশা', 'নিয়ামতপুর', 'মান্দা'],
+        'নাটোর': ['নাটোর সদর থানা', 'নলডাঙ্গা থানা', 'সিংড়া থানা', 'গুরুদাসপুর থানা', 'বড়াইগ্রাম থানা', 'লালপুর থানা', 'বাগাতিপাড়া থানা', 'নাটোর সদর', 'নলডাঙ্গা', 'সিংড়া', 'গুরুদাসপুর', 'বড়াইগ্রাম', 'লালপুর', 'বাগাতিপাড়া'],
+        'চাঁপাইনবাবগঞ্জ': ['চাঁপাইনবাবগঞ্জ সদর মডেল থানা', 'শিবগঞ্জ থানা', 'গোমস্তাপুর থানা', 'নাচোল থানা', 'ভোলাহাট থানা', 'চাঁপাইনবাবগঞ্জ সদর', 'শিবগঞ্জ', 'গোমস্তাপুর', 'নাচোল', 'ভোলাহাট'],
+        'জয়পুরহাট': ['জয়পুরহাট সদর থানা', 'আক্কেলপুর থানা', 'কালাই থানা', 'ক্ষেতলাল থানা', 'পাঁচবিবি থানা', 'জয়পুরহাট সদর', 'আক্কেলপুর', 'কালাই', 'ক্ষেতলাল', 'পাঁচবিবি'],
+      },
+      'রংপুর': {
+        'রংপুর': ['কোতোয়ালী থানা (রংপুর)', 'তাজহাট থানা', 'মাহিগঞ্জ থানা', 'হারাগাছ থানা', 'পরশুরাম থানা (রংপুর)', 'হাজিরহাট থানা', 'গঙ্গাচড়া থানা', 'কাউনিয়া থানা', 'পীরগাছা থানা', 'মিঠাপুকুর থানা', 'পীরগঞ্জ থানা', 'বদরগঞ্জ থানা', 'তারাগঞ্জ থানা', 'রংপুর সদর', 'গঙ্গাচড়া', 'কাউনিয়া', 'পীরগাছা', 'মিঠাপুকুর', 'পীরগঞ্জ', 'বদরগঞ্জ', 'তারাগঞ্জ'],
+        'দিনাজপুর': ['কোতোয়ালী থানা (দিনাজপুর)', 'খানসামা থানা', 'বীরগঞ্জ থানা', 'কাহারোল থানা', 'বোচাগঞ্জ থানা', 'চিরিরবন্দর থানা', 'পার্বতীপুর মডেল থানা', 'ফুলবাড়ী থানা', 'বিরামপুর থানা', 'নবাবগঞ্জ থানা (দিনাজপুর)', 'ঘোড়াঘাট থানা', 'হাকিমপুর থানা', 'বিরল থানা', 'দিনাজপুর সদর', 'খানসামা', 'বীরগঞ্জ', 'কাহারোল', 'বোচাগঞ্জ', 'চিরিরবন্দর', 'পার্বতীপুর', 'ফুলবাড়ী', 'বিরামপুর', 'নবাবগঞ্জ', 'ঘোড়াঘাট', 'হাকিমপুর', 'বিরল'],
+        'গাইবান্ধা': ['গাইবান্ধা সদর থানা', 'সাঘাটা থানা', 'ফুলছড়ি থানা', 'সুন্দরগঞ্জ থানা', 'পলাশবাড়ী থানা', 'গোবিন্দগঞ্জ থানা', 'সাদুল্লাপুর থানা', 'গাইবান্ধা সদর', 'সাঘাটা', 'ফুলছড়ি', 'সুন্দরগঞ্জ', 'পলাশবাড়ী', 'গোবিন্দগঞ্জ', 'সাদুল্লাপুর'],
+        'কুড়িগ্রাম': ['কুড়িগ্রাম সদর থানা', 'রাজারহাট থানা', 'উলিপুর থানা', 'চিলমারী থানা', 'রৌমারী থানা', 'রাজিবপুর থানা', 'নাগেশ্বরী থানা', 'ভূরুঙ্গামারী থানা', 'ফুলবাড়ী থানা (কুড়িগ্রাম)', 'কচাকাটা থানা', 'কুড়িগ্রাম সদর', 'রাজারহাট', 'উলিপুর', 'চিলমারী', 'রৌমারী', 'রাজিবপুর', 'নাগেশ্বরী', 'ভূরুঙ্গামারী', 'ফুলবাড়ী'],
+        'লালমনিরহাট': ['লালমনিরহাট সদর থানা', 'আদিতমারী থানা', 'কালীগঞ্জ থানা (লালমনিরহাট)', 'হাতীবান্ধা মডেল থানা', 'পাটগ্রাম থানা', 'লালমনিরহাট সদর', 'আদিতমারী', 'কালীগঞ্জ', 'হাতীবান্ধা', 'পাটগ্রাম'],
+        'নীলফামারী': ['নীলফামারী সদর থানা', 'সৈয়দপুর থানা', 'জলঢাকা থানা', 'কিশোরগঞ্জ থানা (নীলফামারী)', 'ডোমার থানা', 'ডিমলা থানা', 'নীলফামারী সদর', 'সৈয়দপুর', 'জলঢাকা', 'কিশোরগঞ্জ', 'ডোমার', 'ডিমলা'],
+        'পঞ্চগড়': ['পঞ্চগড় সদর থানা', 'বোদা থানা', 'দেবীগঞ্জ থানা', 'আটোয়ারী থানা', 'তেঁতুলিয়া মডেল থানা', 'পঞ্চগড় সদর', 'বোদা', 'দেবীগঞ্জ', 'আটোয়ারী', 'তেঁতুলিয়া'],
+        'ঠাকুরগাঁও': ['ঠাকুরগাঁও সদর থানা', 'পীরগঞ্জ থানা (ঠাকুরগাঁও)', 'রাণীশংকৈল থানা', 'বালিয়াডাঙ্গী থানা', 'হরিপুর থানা', 'ঠাকুরগাঁও সদর', 'পীরগঞ্জ', 'রাণীশংকৈল', 'বালিয়াডাঙ্গী', 'হরিপুর'],
+      },
+      'ময়মনসিংহ': {
+        'ময়মনসিংহ': ['কোতোয়ালী মডেল থানা (ময়মনসিংহ)', 'মুক্তাগাছা থানা', 'ফুলবাড়ীয়া থানা', 'ত্রিশাল থানা', 'ভালুকা মডেল থানা', 'গফরগাঁও থানা', 'নান্দাইল থানা', 'ঈশ্বরগঞ্জ থানা', 'গৌরীপুর থানা', 'হালুয়াঘাট থানা', 'ধোবাউড়া থানা', 'তারাকান্দা থানা', 'পাগলা থানা', 'ময়মনসিংহ সদর', 'মুক্তাগাছা', 'ফুলবাড়ীয়া', 'ত্রিশাল', 'ভালুকা', 'গফরগাঁও', 'নান্দাইল', 'ঈশ্বরগঞ্জ', 'গৌরীপুর', 'হালুয়াঘাট', 'ধোবাউড়া', 'তারাকান্দা', 'পাগলা'],
+        'জামালপুর': ['জামালপুর সদর থানা', 'সরিষাবাড়ী থানা', 'মেলান্দহ থানা', 'ইসলামপুর থানা', 'দেওয়ানগঞ্জ মডেল থানা', 'মাদারগঞ্জ থানা', 'বকশীগঞ্জ থানা', 'বাহাদুরাবাদ নৌ-থানা', 'জামালপুর সদর', 'সরিষাবাড়ী', 'মেলান্দহ', 'ইসলামপুর', 'দেওয়ানগঞ্জ', 'মাদারগঞ্জ', 'বকশীগঞ্জ'],
+        'নেত্রকোণা': ['নেত্রকোণা মডেল থানা', 'পূর্বধলা থানা', 'কেন্দুয়া থানা', 'আটপাড়া থানা', 'মদন থানা', 'মোহনগঞ্জ থানা', 'খালিয়াজুড়ি থানা', 'বারহাট্টা থানা', 'দুর্গাপুর থানা (নেত্রকোণা)', 'কলমাকান্দা থানা', 'নেত্রকোণা সদর', 'পূর্বধলা', 'কেন্দুয়া', 'আটপাড়া', 'মদন', 'মোহনগঞ্জ', 'খালিয়াজুড়ি', 'বারহাট্টা', 'দুর্গাপুর', 'কলমাকান্দা'],
+        'শেরপুর': ['শেরপুর সদর থানা', 'নকলা থানা', 'নালিতাবাড়ী থানা', 'শ্রীবরদী থানা', 'ঝিনাইগাতী থানা', 'শেরপুর সদর', 'নকলা', 'নালিতাবাড়ী', 'শ্রীবরদী', 'ঝিনাইগাতী'],
+      },
+      'সিলেট': {
+        'সিলেট': ['কোতোয়ালী মডেল থানা (সিলেট)', 'শাহপরাণ (র.) থানা', 'জালালাবাদ থানা', 'দক্ষিণ সুরমা থানা', 'মোগলাবাজার থানা', 'এয়ারপোর্ট থানা (সিলেট)', 'গোলাপগঞ্জ মডেল থানা', 'বিয়ানীবাজার থানা', 'বিশ্বনাথ থানা', 'ওসমানীনগর থানা', 'বালাগঞ্জ থানা', 'ফেঞ্চুগঞ্জ থানা', 'জৈন্তাপুর মডেল থানা', 'গোয়াইনঘাট থানা', 'কোম্পানীগঞ্জ থানা (সিলেট)', 'কানাইঘাট থানা', 'জকিগঞ্জ থানা', 'সিলেট সদর', 'দক্ষিণ সুরমা', 'গোলাপগঞ্জ', 'বিয়ানীবাজার', 'বিশ্বনাথ', 'ওসমানীনগর', 'বালাগঞ্জ', 'ফেঞ্চুগঞ্জ', 'জৈন্তাপুর', 'গোয়াইনঘাট', 'কোম্পানীগঞ্জ', 'কানাইঘাট', 'জকিগঞ্জ'],
+        'মৌলভীবাজার': ['মৌলভীবাজার সদর মডেল থানা', 'শ্রীমঙ্গল থানা', 'কমলগঞ্জ থানা', 'কুলাউড়া থানা', 'রাজনগর থানা', 'বড়লেখা থানা', 'জুড়ী থানা', 'মৌলভীবাজার সদর', 'শ্রীমঙ্গল', 'কমলগঞ্জ', 'কুলাউড়া', 'রাজনগর', 'বড়লেখা', 'জুড়ী'],
+        'হবিগঞ্জ': ['হবিগঞ্জ সদর মডেল থানা', 'মাধবপুর থানা', 'চুনারুঘাট থানা', 'নবীগঞ্জ থানা', 'বাহুবল থানা', 'বানিয়াচং থানা', 'আজমিরীগঞ্জ থানা', 'লাখাই থানা', 'শায়েস্তাগঞ্জ থানা', 'হবিগঞ্জ সদর', 'মাধবপুর', 'চুনারুঘাট', 'নবীগঞ্জ', 'বাহুবল', 'বানিয়াচং', 'আজমিরীগঞ্জ', 'লাখাই', 'শায়েস্তাগঞ্জ'],
+        'সুনামগঞ্জ': ['সুনামগঞ্জ সদর মডেল থানা', 'শান্তিগঞ্জ থানা', 'ছাতক থানা', 'দোয়ারাবাজার থানা', 'জগন্নাথপুর থানা', 'বিশ্বম্ভরপুর থানা', 'তাহিরপুর থানা', 'জামালগঞ্জ থানা', 'ধর্মপাশা থানা', 'দিরাই থানা', 'শাল্লা থানা', 'মধ্যনগর থানা', 'সুনামগঞ্জ সদর', 'দক্ষিণ সুনামগঞ্জ/শান্তিগঞ্জ', 'ছাতক', 'দোয়ারাবাজার', 'জগন্নাথপুর', 'বিশ্বম্ভরপুর', 'তাহিরপুর', 'জামালগঞ্জ', 'ধর্মপাশা', 'দিরাই', 'শাল্লা', 'মধ্যনগর'],
+      },
+      'বরিশাল': {
+        'বরিশাল': ['কোতোয়ালী মডেল থানা (বরিশাল)', 'কাউনিয়া থানা (বরিশাল)', 'বিমানবন্দর থানা (বরিশাল)', 'বন্দর থানা (বরিশাল)', 'বাবুগঞ্জ থানা', 'উজিরপুর মডেল থানা', 'বানারীপাড়া থানা', 'হিজলা থানা', 'মেহেন্দিগঞ্জ থানা', 'মুলাদী থানা', 'বাকেরগঞ্জ থানা', 'গৌরনদী মডেল থানা', 'আগৈলঝাড়া থানা', 'বরিশাল সদর', 'বাবুগঞ্জ', 'উজিরপুর', 'বানারীপাড়া', 'হিজলা', 'মেহেন্দিগঞ্জ', 'মুলাদী', 'বাকেরগঞ্জ', 'গৌরনদী', 'আগৈলঝাড়া'],
+        'পটুয়াখালী': ['পটুয়াখালী সদর থানা', 'বাউফল থানা', 'দশমিনা থানা', 'গলাচিপা থানা', 'কলাপাড়া থানা', 'মির্জাগঞ্জ থানা', 'দুমকি থানা', 'রাঙ্গাবালী থানা', 'মহিপুর থানা', 'পটুয়াখালী সদর', 'বাউফল', 'দশমিনা', 'গলাচিপা', 'কলাপাড়া', 'মির্জাগঞ্জ', 'দুমকি', 'রাঙ্গাবালী'],
+        'ভোলা': ['ভোলা সদর মডেল থানা', 'দৌলতখান থানা', 'বোরহানউদ্দিন থানা', 'তজুমদ্দিন থানা', 'লালমোহন থানা', 'চরফ্যাশন থানা', 'মনপুরা থানা', 'দক্ষিণ আইচা থানা', 'শশীভূষণ থানা', 'দুলারহাট থানা', 'ভোলা সদর', 'দৌলতখান', 'বোরহানউদ্দিন', 'তজুমদ্দিন', 'লালমোহন', 'চরফ্যাশন', 'মনপুরা'],
+        'পিরোজপুর': ['পিরোজপুর সদর থানা', 'নাজিরপুর থানা', 'নেছারাবাদ থানা', 'ভান্ডারিয়া থানা', 'কাউখালী থানা (পিরোজপুর)', 'মঠবাড়িয়া থানা', 'ইন্দুরকানী থানা', 'পিরোজপুর সদর', 'নাজিরপুর', 'স্বরূপকাঠী/নেছারাবাদ', 'ভান্ডারিয়া', 'কাউখালী', 'মঠবাড়িয়া', 'ইন্দুরকানী'],
+        'বরগুনা': ['বরগুনা সদর থানা', 'আমতলী থানা', 'তালতলী থানা', 'বেতাগী থানা', 'বামনা থানা', 'পাথরঘাটা থানা', 'বরগুনা সদর', 'আমতলী', 'তালতলী', 'বেতাগী', 'বামনা', 'পাথরঘাটা'],
+        'ঝালকাঠি': ['ঝালকাঠি সদর থানা', 'নলছিটি থানা', 'রাজাপুর থানা', 'কাঁঠালিয়া থানা', 'ঝালকাঠি সদর', 'নলছিটি', 'রাজাপুর', 'কাঁঠালিয়া'],
+      },
+    };
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'p1',
+        name: 'Full Red Guppy Pair',
+        category: 'fish',
+        price: 180,
+        oldPrice: 220,
+        outOfStock: false,
+        desc: 'সুস্থ, অ্যাক্টিভ ও উজ্জ্বল লাল রঙের এক জোড়া গাপ্পি মাছ। ঘরের অ্যাকুরিয়ামের জন্য চমৎকার পছন্দ।',
+        image: 'https://placehold.co/900x500/0c4a6e/ffffff?text=Full+Red+Guppy+Pair',
+      },
+      {
+        id: 'p2',
+        name: 'Blue Moscow Guppy Pair',
+        category: 'fish',
+        price: 220,
+        oldPrice: 260,
+        outOfStock: false,
+        desc: 'আকর্ষণীয় ডিপ ব্লু শেডের এক জোড়া গাপ্পি। অক্সিজেন প্যাকিংয়ে নিরাপদে ডেলিভারিযোগ্য।',
+        image: 'https://placehold.co/900x500/075985/ffffff?text=Blue+Moscow+Guppy+Pair',
+      },
+      {
+        id: 'p3',
+        name: 'Premium Micro Pellet Food',
+        category: 'food',
+        price: 150,
+        oldPrice: 180,
+        outOfStock: false,
+        desc: 'গাপ্পি ও ছোট অ্যাকুরিয়াম ফিশের রঙ ও রোগপ্রতিরোধ ক্ষমতা বাড়াতে উচ্চ প্রোটিনযুক্ত খাবার।',
+        image: 'https://placehold.co/900x500/0369a1/ffffff?text=Premium+Micro+Pellet+Food',
+      },
+      {
+        id: 'p4',
+        name: 'Crystal Glass Mini Tank',
+        category: 'tank',
+        price: 650,
+        oldPrice: 750,
+        outOfStock: false,
+        desc: 'টেবিল বা ঘরের সৌন্দর্য বাড়াতে পরিষ্কার গ্লাস অ্যাকুরিয়াম ট্যাংক।',
+        image: 'https://placehold.co/900x500/0284c7/ffffff?text=Crystal+Glass+Mini+Tank',
+      },
+    ];
+
+    function safeLoadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return parsed ?? fallback;
+      } catch (err) {
+        return fallback;
+      }
+    }
+
+    function safeSaveJSON(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (err) {}
+    }
+
+    const loadedConfig = safeLoadJSON(STORAGE_KEYS.siteConfig, {});
+    const loadedAnalytics = safeLoadJSON(STORAGE_KEYS.analytics, {});
+
+    let state = {
+      theme: localStorage.getItem(STORAGE_KEYS.theme) || 'light',
+      category: 'all',
+      priceSort: 'default',
+      deliveryMethod: 'pathao',
+      deliveryRates: {
+        khulna: Number(loadedConfig.deliveryRates?.khulna) || 60,
+        division: Number(loadedConfig.deliveryRates?.division) || 100,
+        outside: Number(loadedConfig.deliveryRates?.outside) || 130,
+      },
+      brandTop: loadedConfig.brandTop || 'Sana',
+      brandBottom: loadedConfig.brandBottom || 'Aqua',
+      heroBadge: loadedConfig.heroBadge || 'সুস্থ ও রঙিন গাপ্পি ও অ্যাকুরিয়াম সংগ্রহ',
+      heroHeading: loadedConfig.heroHeading || 'অ্যাকুরিয়াম ফিশ ও গাপ্পি — খুলনা ও সারাদেশে ডেলিভারি',
+      heroSubtext: loadedConfig.heroSubtext || 'তাজা ও সুস্থ অ্যাকুরিয়াম ফিশ, গাপ্পি, ট্যাংক ও ফিশ ফুড সহজেই অর্ডার করুন। বিভাগ, জেলা ও উপজেলা বেছে নিয়ে Pathao কুরিয়ার বা বাস ডেলিভারির সঠিক হিসাব দেখুন।',
+      aboutText: loadedConfig.aboutText || 'আমরা যত্নসহকারে বিভিন্ন প্রজাতির গাপ্পি, অ্যাকুরিয়াম ফিশ, মানসম্মত খাবার ও প্রয়োজনীয় সরঞ্জাম সরবরাহ করি। নতুন বা অভিজ্ঞ শৌখিন পালকদের জন্য সঠিক গাইডলাইন ও নির্ভরযোগ্য সেবা দেওয়াই আমাদের মূল লক্ষ্য।',
+      facebookUrl: loadedConfig.facebookUrl || 'https://facebook.com',
+      whatsappUrl: loadedConfig.whatsappUrl || `https://wa.me/${DEFAULT_WHATSAPP_NUMBER}`,
+      instagramUrl: loadedConfig.instagramUrl || 'https://instagram.com',
+      brandLogoUrl: loadedConfig.brandLogoUrl || '',
+      cookiesAccepted: localStorage.getItem(STORAGE_KEYS.cookies) === 'true',
+      viewers: safeLoadJSON(STORAGE_KEYS.viewers, []),
+      analytics: {
+        websiteViews: Math.max(0, Number(loadedAnalytics.websiteViews) || 0),
+        productViews: Math.max(0, Number(loadedAnalytics.productViews) || 0),
+        perProductViews: (loadedAnalytics.perProductViews && typeof loadedAnalytics.perProductViews === 'object')
+          ? loadedAnalytics.perProductViews
+          : {},
+      },
+      aiKeywords: (() => {
+        const storedKw = safeLoadJSON(STORAGE_KEYS.aiKeywords, null);
+        return Array.isArray(storedKw) ? storedKw : [];
+      })(),
+      user: null,
+      isOwner: false,
+      failedLoginAttempts: 0,
+      loginLockUntil: 0,
+      cart: [],
+      orders: safeLoadJSON(STORAGE_KEYS.orders, []),
+      products: (() => {
+        const stored = safeLoadJSON(STORAGE_KEYS.products, null);
+        return Array.isArray(stored) && stored.length ? stored : [...DEFAULT_PRODUCTS];
+      })(),
+    };
+
+    let heroSlideIndex = 0;
+    let heroSliderTimer = null;
+    let draggedSectionKey = null;
+    let lastTrackedHeroProductId = '';
+    const trackedProductCardViewIds = new Set();
+
+    function persistSiteConfig() {
+      safeSaveJSON(STORAGE_KEYS.siteConfig, {
+        deliveryRates: state.deliveryRates,
+        brandTop: state.brandTop,
+        brandBottom: state.brandBottom,
+        heroBadge: state.heroBadge,
+        heroHeading: state.heroHeading,
+        heroSubtext: state.heroSubtext,
+        aboutText: state.aboutText,
+        facebookUrl: state.facebookUrl,
+        whatsappUrl: state.whatsappUrl,
+        instagramUrl: state.instagramUrl,
+        brandLogoUrl: state.brandLogoUrl,
+      });
+      saveSiteConfigToCloud();
+    }
+
+    function persistOrders() {
+      safeSaveJSON(STORAGE_KEYS.orders, state.orders);
+    }
+
+    function persistProducts() {
+      safeSaveJSON(STORAGE_KEYS.products, state.products);
+    }
+
+    function persistViewers() {
+      safeSaveJSON(STORAGE_KEYS.viewers, state.viewers);
+      saveViewersToCloud();
+    }
+
+    function persistAnalytics() {
+      safeSaveJSON(STORAGE_KEYS.analytics, state.analytics);
+      saveAnalyticsToCloud();
+    }
+
+    function persistAiKeywords() {
+      safeSaveJSON(STORAGE_KEYS.aiKeywords, state.aiKeywords);
+    }
+
+    function notifyCloudSyncIssue() {
+      showToast('ক্লাউডে সিঙ্ক হতে সমস্যা হচ্ছে', true);
+    }
+
+    function compressImageDataUrl(dataUrl, maxWidth = 720, quality = 0.72) {
+      return new Promise((resolve) => {
+        if (!dataUrl || typeof dataUrl !== 'string') {
+          resolve('');
+          return;
+        }
+        if (dataUrl.startsWith('http://') || dataUrl.startsWith('https://')) {
+          resolve(dataUrl);
+          return;
+        }
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const ratio = img.width > maxWidth ? maxWidth / img.width : 1;
+            const width = Math.max(1, Math.round(img.width * ratio));
+            const height = Math.max(1, Math.round(img.height * ratio));
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) {
+              resolve(dataUrl);
+              return;
+            }
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          } catch (err) {
+            resolve(dataUrl);
+          }
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
+
+    async function saveOrderToCloud(orderObj) {
+      if (!orderObj || !orderObj.id || !FIREBASE_DB_URL) return false;
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/orders/${encodeURIComponent(orderObj.id)}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(orderObj),
+        });
+        if (!res.ok) {
+          notifyCloudSyncIssue();
+          return false;
+        }
+        return true;
+      } catch (err) {
+        notifyCloudSyncIssue();
+        return false;
+      }
+    }
+
+    async function updateOrderStatusInCloud(orderId, statusLabel) {
+      if (!orderId || !FIREBASE_DB_URL) return false;
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/orders/${encodeURIComponent(orderId)}.json`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: statusLabel }),
+        });
+        if (!res.ok) {
+          notifyCloudSyncIssue();
+          return false;
+        }
+        return true;
+      } catch (err) {
+        notifyCloudSyncIssue();
+        return false;
+      }
+    }
+
+    async function syncOrdersFromCloud() {
+      if (!FIREBASE_ORDERS_URL) return state.orders;
+      try {
+        const res = await fetch(FIREBASE_ORDERS_URL, { cache: 'no-store' });
+        if (!res.ok) {
+          notifyCloudSyncIssue();
+          return state.orders;
+        }
+        const data = await res.json();
+        const cloudList = data && typeof data === 'object'
+          ? Object.values(data).filter((item) => item && item.id)
+          : [];
+
+        const mergedById = new Map();
+        for (const item of [...cloudList, ...state.orders]) {
+          if (item && item.id) {
+            mergedById.set(item.id, item);
+          }
+        }
+
+        state.orders = Array.from(mergedById.values()).sort((a, b) => {
+          const tsA = Number(String(a.id || '').replace(/\D+/g, '')) || 0;
+          const tsB = Number(String(b.id || '').replace(/\D+/g, '')) || 0;
+          return tsB - tsA;
+        });
+
+        persistOrders();
+        renderAdminOrdersList();
+        return state.orders;
+      } catch (err) {
+        notifyCloudSyncIssue();
+        return state.orders;
+      }
+    }
+
+    async function saveProductsToCloud() {
+      if (!FIREBASE_PRODUCTS_URL) return false;
+      try {
+        const res = await fetch(FIREBASE_PRODUCTS_URL, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(state.products || []),
+        });
+        if (!res.ok) {
+          notifyCloudSyncIssue();
+          return false;
+        }
+        return true;
+      } catch (err) {
+        notifyCloudSyncIssue();
+        return false;
+      }
+    }
+
+    async function syncProductsFromCloud() {
+      if (!FIREBASE_PRODUCTS_URL) return state.products;
+      try {
+        const res = await fetch(FIREBASE_PRODUCTS_URL, { cache: 'no-store' });
+        if (!res.ok) {
+          notifyCloudSyncIssue();
+          return state.products;
+        }
+        const data = await res.json();
+        const cloudList = Array.isArray(data)
+          ? data.filter(Boolean)
+          : (data && typeof data === 'object' ? Object.values(data).filter(Boolean) : []);
+
+        if (cloudList.length) {
+          state.products = cloudList;
+          persistProducts();
+          renderProducts();
+          renderAdminProductsList();
+          renderHeroSlide();
+        }
+        return state.products;
+      } catch (err) {
+        notifyCloudSyncIssue();
+        return state.products;
+      }
+    }
+
+    async function saveAiKeywordsToCloud() {
+      if (!FIREBASE_AI_KEYWORDS_URL) return false;
+      try {
+        const res = await fetch(FIREBASE_AI_KEYWORDS_URL, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(state.aiKeywords || []),
+        });
+        if (!res.ok) {
+          notifyCloudSyncIssue();
+          return false;
+        }
+        return true;
+      } catch (err) {
+        notifyCloudSyncIssue();
+        return false;
+      }
+    }
+
+    async function syncAiKeywordsFromCloud() {
+      if (!FIREBASE_AI_KEYWORDS_URL) return state.aiKeywords;
+      try {
+        const res = await fetch(FIREBASE_AI_KEYWORDS_URL, { cache: 'no-store' });
+        if (!res.ok) {
+          notifyCloudSyncIssue();
+          return state.aiKeywords;
+        }
+        const data = await res.json();
+        const cloudList = Array.isArray(data)
+          ? data.filter(Boolean)
+          : (data && typeof data === 'object' ? Object.values(data).filter(Boolean) : []);
+
+        if (cloudList.length) {
+          state.aiKeywords = cloudList;
+          persistAiKeywords();
+          renderAdminAiKeywordsList();
+        }
+        return state.aiKeywords;
+      } catch (err) {
+        notifyCloudSyncIssue();
+        return state.aiKeywords;
+      }
+    }
+
+    async function saveSiteConfigToCloud() {
+      if (!FIREBASE_SITE_CONFIG_URL) return false;
+      try {
+        const payload = {
+          deliveryRates: state.deliveryRates,
+          brandTop: state.brandTop,
+          brandBottom: state.brandBottom,
+          heroBadge: state.heroBadge,
+          heroHeading: state.heroHeading,
+          heroSubtext: state.heroSubtext,
+          aboutText: state.aboutText,
+          facebookUrl: state.facebookUrl,
+          whatsappUrl: state.whatsappUrl,
+          instagramUrl: state.instagramUrl,
+          brandLogoUrl: state.brandLogoUrl,
+        };
+        const res = await fetch(FIREBASE_SITE_CONFIG_URL, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) {
+          notifyCloudSyncIssue();
+          return false;
+        }
+        return true;
+      } catch (err) {
+        notifyCloudSyncIssue();
+        return false;
+      }
+    }
+
+    async function syncSiteConfigFromCloud() {
+      if (!FIREBASE_SITE_CONFIG_URL) return false;
+      try {
+        const res = await fetch(FIREBASE_SITE_CONFIG_URL, { cache: 'no-store' });
+        if (!res.ok) {
+          notifyCloudSyncIssue();
+          return false;
+        }
+        const cfg = await res.json();
+        if (!cfg || typeof cfg !== 'object') return false;
+
+        if (cfg.deliveryRates && typeof cfg.deliveryRates === 'object') {
+          state.deliveryRates = {
+            khulna: Number(cfg.deliveryRates.khulna) || state.deliveryRates.khulna,
+            division: Number(cfg.deliveryRates.division) || state.deliveryRates.division,
+            outside: Number(cfg.deliveryRates.outside) || state.deliveryRates.outside,
+          };
+        }
+        if (cfg.brandTop) state.brandTop = cfg.brandTop;
+        if (cfg.brandBottom) state.brandBottom = cfg.brandBottom;
+        if (cfg.heroBadge) state.heroBadge = cfg.heroBadge;
+        if (cfg.heroHeading) state.heroHeading = cfg.heroHeading;
+        if (cfg.heroSubtext) state.heroSubtext = cfg.heroSubtext;
+        if (cfg.aboutText) state.aboutText = cfg.aboutText;
+        if (cfg.facebookUrl) state.facebookUrl = cfg.facebookUrl;
+        if (cfg.whatsappUrl) state.whatsappUrl = cfg.whatsappUrl;
+        if (cfg.instagramUrl) state.instagramUrl = cfg.instagramUrl;
+        if (typeof cfg.brandLogoUrl === 'string') state.brandLogoUrl = cfg.brandLogoUrl;
+
+        safeSaveJSON(STORAGE_KEYS.siteConfig, {
+          deliveryRates: state.deliveryRates,
+          brandTop: state.brandTop,
+          brandBottom: state.brandBottom,
+          heroBadge: state.heroBadge,
+          heroHeading: state.heroHeading,
+          heroSubtext: state.heroSubtext,
+          aboutText: state.aboutText,
+          facebookUrl: state.facebookUrl,
+          whatsappUrl: state.whatsappUrl,
+          instagramUrl: state.instagramUrl,
+          brandLogoUrl: state.brandLogoUrl,
+        });
+
+        renderStaticTexts();
+        renderBrandLogo();
+        updateCartSummary();
+        return true;
+      } catch (err) {
+        notifyCloudSyncIssue();
+        return false;
+      }
+    }
+
+    async function saveViewersToCloud() {
+      if (!FIREBASE_VIEWERS_URL) return false;
+      try {
+        const res = await fetch(FIREBASE_VIEWERS_URL, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(state.viewers || []),
+        });
+        return res.ok;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    async function syncViewersFromCloud() {
+      if (!FIREBASE_VIEWERS_URL) return state.viewers;
+      try {
+        const res = await fetch(FIREBASE_VIEWERS_URL, { cache: 'no-store' });
+        if (!res.ok) return state.viewers;
+        const data = await res.json();
+        const cloudList = Array.isArray(data)
+          ? data.filter(Boolean)
+          : (data && typeof data === 'object' ? Object.values(data).filter(Boolean) : []);
+
+        if (cloudList.length) {
+          const merged = new Map();
+          for (const item of [...cloudList, ...state.viewers]) {
+            if (item && item.account) {
+              merged.set(String(item.account).toLowerCase(), item);
+            }
+          }
+          state.viewers = Array.from(merged.values()).slice(0, 80);
+          safeSaveJSON(STORAGE_KEYS.viewers, state.viewers);
+          renderWebsiteViewersList();
+        }
+        return state.viewers;
+      } catch (err) {
+        return state.viewers;
+      }
+    }
+
+    async function saveAnalyticsToCloud() {
+      if (!FIREBASE_ANALYTICS_URL) return false;
+      try {
+        const res = await fetch(FIREBASE_ANALYTICS_URL, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            websiteViews: Math.max(0, Number(state.analytics?.websiteViews) || 0),
+            productViews: Math.max(0, Number(state.analytics?.productViews) || 0),
+            perProductViews: state.analytics?.perProductViews || {},
+          }),
+        });
+        return res.ok;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    async function syncAnalyticsFromCloud() {
+      if (!FIREBASE_ANALYTICS_URL) return state.analytics;
+      try {
+        const res = await fetch(FIREBASE_ANALYTICS_URL, { cache: 'no-store' });
+        if (!res.ok) return state.analytics;
+        const data = await res.json();
+        if (data && typeof data === 'object') {
+          const cloudWeb = Math.max(0, Number(data.websiteViews) || 0);
+          const cloudProd = Math.max(0, Number(data.productViews) || 0);
+          state.analytics.websiteViews = Math.max(state.analytics.websiteViews, cloudWeb);
+          state.analytics.productViews = Math.max(state.analytics.productViews, cloudProd);
+          if (data.perProductViews && typeof data.perProductViews === 'object') {
+            const mergedPer = { ...(state.analytics.perProductViews || {}) };
+            for (const [pid, cnt] of Object.entries(data.perProductViews)) {
+              mergedPer[pid] = Math.max(Number(mergedPer[pid]) || 0, Number(cnt) || 0);
+            }
+            state.analytics.perProductViews = mergedPer;
+          }
+          safeSaveJSON(STORAGE_KEYS.analytics, state.analytics);
+          renderViewCounters();
+          if (state.isOwner) renderAdminProductsList();
+        }
+        return state.analytics;
+      } catch (err) {
+        return state.analytics;
+      }
+    }
+
+    function getSingleProductViewCount(productId) {
+      const id = String(productId || '').trim();
+      if (!id || !state.analytics?.perProductViews) return 0;
+      return Math.max(0, Number(state.analytics.perProductViews[id]) || 0);
+    }
+
+    function renderViewCounters() {
+      const webEl = document.getElementById('total-website-views-count');
+      const prodEl = document.getElementById('total-product-views-count');
+      if (webEl) webEl.textContent = String(Math.max(0, Number(state.analytics?.websiteViews) || 0));
+      if (prodEl) prodEl.textContent = String(Math.max(0, Number(state.analytics?.productViews) || 0));
+    }
+
+    function trackWebsiteVisit() {
+      try {
+        const sessionKey = 'sana_web_view_counted_v1';
+        if (!sessionStorage.getItem(sessionKey)) {
+          sessionStorage.setItem(sessionKey, '1');
+          state.analytics.websiteViews = (Number(state.analytics.websiteViews) || 0) + 1;
+          persistAnalytics();
+        }
+        renderViewCounters();
+      } catch (err) {
+        state.analytics.websiteViews = (Number(state.analytics.websiteViews) || 0) + 1;
+        renderViewCounters();
+      }
+    }
+
+    function trackProductView(productId) {
+      const id = String(productId || '').trim();
+      if (!id || trackedProductCardViewIds.has(id)) return;
+      trackedProductCardViewIds.add(id);
+      state.analytics.productViews = (Number(state.analytics.productViews) || 0) + 1;
+      if (!state.analytics.perProductViews || typeof state.analytics.perProductViews !== 'object') {
+        state.analytics.perProductViews = {};
+      }
+      state.analytics.perProductViews[id] = (Number(state.analytics.perProductViews[id]) || 0) + 1;
+      persistAnalytics();
+      renderViewCounters();
+      if (state.isOwner) renderAdminProductsList();
+    }
+
+    async function syncAllCloudData(showFeedback = false) {
+      await Promise.all([
+        syncSiteConfigFromCloud(),
+        syncOrdersFromCloud(),
+        syncProductsFromCloud(),
+        syncAiKeywordsFromCloud(),
+        syncViewersFromCloud(),
+        syncAnalyticsFromCloud(),
+      ]);
+      if (showFeedback) {
+        showToast('ক্লাউড সিঙ্ক আপডেট করা হয়েছে।');
+      }
+    }
+
+    function showToast(message, isError = false) {
+      const box = document.getElementById('toast-box');
+      const txt = document.getElementById('toast-text');
+      const icon = document.getElementById('toast-icon');
+      if (!box || !txt) return;
+      txt.textContent = message;
+      if (icon) {
+        icon.className = isError
+          ? 'fa-solid fa-circle-exclamation text-rose-400 dark:text-rose-600 text-base shrink-0'
+          : 'fa-solid fa-circle-check text-emerald-400 dark:text-emerald-600 text-base shrink-0';
+      }
+      box.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3000);
+    }
+
+    function formatBDT(amount) {
+      const num = Number(amount) || 0;
+      return '৳' + num.toLocaleString('bn-BD');
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme === 'dark' ? 'dark' : 'light';
+      try {
+        localStorage.setItem(STORAGE_KEYS.theme, state.theme);
+      } catch (err) {}
+      document.documentElement.classList.toggle('dark', state.theme === 'dark');
+      const icon = document.getElementById('theme-toggle-icon');
+      if (icon) {
+        icon.className = state.theme === 'dark' ? 'fa-solid fa-sun text-amber-300' : 'fa-solid fa-moon';
+      }
+    }
+
+    function toggleThemeMode() {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+      const anyOpen = Array.from(document.querySelectorAll('[id$="-modal"]'))
+        .some((m) => !m.classList.contains('hidden'));
+      if (!anyOpen) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    function getWhatsAppNumberDigits() {
+      const rawWa = String(state.whatsappUrl || '').trim();
+      const digitsOnly = rawWa.replace(/[^\d]/g, '');
+      return digitsOnly.length >= 10 ? digitsOnly : DEFAULT_WHATSAPP_NUMBER;
+    }
+
+    function getWhatsAppBaseUrl() {
+      return `https://api.whatsapp.com/send?phone=${getWhatsAppNumberDigits()}`;
+    }
+
+    function renderStaticTexts() {
+      const topEl = document.getElementById('brand-top-display');
+      const bottomEl = document.getElementById('brand-bottom-display');
+      const badgeEl = document.getElementById('hero-badge-text');
+      const headingEl = document.getElementById('hero-heading-text');
+      const subtextEl = document.getElementById('hero-subtext-text');
+      const aboutEl = document.getElementById('about-us-text');
+      const fbEl = document.getElementById('social-fb-link');
+      const waEl = document.getElementById('social-wa-link');
+      const igEl = document.getElementById('social-ig-link');
+      const rKhulna = document.getElementById('display-rate-khulna');
+      const rDiv = document.getElementById('display-rate-division');
+      const rOut = document.getElementById('display-rate-outside');
+
+      if (topEl && document.activeElement !== topEl) topEl.textContent = state.brandTop;
+      if (bottomEl && document.activeElement !== bottomEl) bottomEl.textContent = state.brandBottom;
+      if (badgeEl && document.activeElement !== badgeEl) badgeEl.textContent = state.heroBadge;
+      if (headingEl && document.activeElement !== headingEl) headingEl.textContent = state.heroHeading;
+      if (subtextEl && document.activeElement !== subtextEl) subtextEl.textContent = state.heroSubtext;
+      if (aboutEl && document.activeElement !== aboutEl) aboutEl.textContent = state.aboutText;
+      if (fbEl) fbEl.href = state.facebookUrl || 'https://facebook.com';
+      if (waEl) waEl.href = getWhatsAppBaseUrl();
+      if (igEl) igEl.href = state.instagramUrl || 'https://instagram.com';
+      if (rKhulna) rKhulna.textContent = formatBDT(state.deliveryRates.khulna);
+      if (rDiv) rDiv.textContent = formatBDT(state.deliveryRates.division);
+      if (rOut) rOut.textContent = formatBDT(state.deliveryRates.outside);
+
+      const admTop = document.getElementById('admin-brand-top');
+      const admBot = document.getElementById('admin-brand-bottom');
+      const admLogo = document.getElementById('admin-brand-logo-url');
+      const admAbout = document.getElementById('admin-about-text');
+      const admFb = document.getElementById('admin-fb-url');
+      const admWa = document.getElementById('admin-wa-url');
+      const admIg = document.getElementById('admin-ig-url');
+      const admRateKh = document.getElementById('admin-rate-khulna');
+      const admRateDv = document.getElementById('admin-rate-division');
+      const admRateOt = document.getElementById('admin-rate-outside');
+      const admHeroB = document.getElementById('admin-hero-badge');
+      const admHeroH = document.getElementById('admin-hero-heading');
+      const admHeroS = document.getElementById('admin-hero-subtext');
+
+      if (admTop && document.activeElement !== admTop) admTop.value = state.brandTop;
+      if (admBot && document.activeElement !== admBot) admBot.value = state.brandBottom;
+      if (admLogo && document.activeElement !== admLogo) admLogo.value = state.brandLogoUrl || '';
+      if (admAbout && document.activeElement !== admAbout) admAbout.value = state.aboutText;
+      if (admFb && document.activeElement !== admFb) admFb.value = state.facebookUrl;
+      if (admWa && document.activeElement !== admWa) admWa.value = state.whatsappUrl;
+      if (admIg && document.activeElement !== admIg) admIg.value = state.instagramUrl;
+      if (admRateKh && document.activeElement !== admRateKh) admRateKh.value = state.deliveryRates.khulna;
+      if (admRateDv && document.activeElement !== admRateDv) admRateDv.value = state.deliveryRates.division;
+      if (admRateOt && document.activeElement !== admRateOt) admRateOt.value = state.deliveryRates.outside;
+      if (admHeroB && document.activeElement !== admHeroB) admHeroB.value = state.heroBadge;
+      if (admHeroH && document.activeElement !== admHeroH) admHeroH.value = state.heroHeading;
+      if (admHeroS && document.activeElement !== admHeroS) admHeroS.value = state.heroSubtext;
+    }
+
+    function getCategoryLabel(cat) {
+      if (cat === 'fish') return 'অ্যাকুরিয়াম ও গাপ্পি মাছ';
+      if (cat === 'food') return 'মাছের খাবার';
+      if (cat === 'tank') return 'অ্যাকুরিয়াম ট্যাংক';
+      return 'বিশেষ কালেকশন';
+    }
+
+    function getFilteredSortedProducts() {
+      let list = [...state.products];
+      if (state.category && state.category !== 'all') {
+        list = list.filter((p) => p.category === state.category);
+      }
+      if (state.priceSort === 'low-high') {
+        list.sort((a, b) => Number(a.price) - Number(b.price));
+      } else if (state.priceSort === 'high-low') {
+        list.sort((a, b) => Number(b.price) - Number(a.price));
+      }
+      return list;
+    }
+
+    function setCategoryFilter(cat) {
+      state.category = cat;
+      document.querySelectorAll('.cat-tab-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-cat') === cat;
+        btn.className = active
+          ? 'cat-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-aqua-600 text-white shadow-sm cursor-pointer transition'
+          : 'cat-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-aqua-500 cursor-pointer transition';
+      });
+      renderProducts();
+    }
+
+    function setPriceSort(sortVal) {
+      state.priceSort = sortVal;
+      renderProducts();
+    }
+
+    function getDiscountPercentage(price, oldPrice) {
+      const cur = Number(price) || 0;
+      const prev = Number(oldPrice) || 0;
+      if (prev > cur && cur > 0) {
+        return Math.round(((prev - cur) / prev) * 100);
+      }
+      return 0;
+    }
+
+    function updateDiscountPreview() {
+      const curPrice = Number(document.getElementById('new-prod-price')?.value) || 0;
+      const oldPrice = Number(document.getElementById('new-prod-old-price')?.value) || 0;
+      const previewEl = document.getElementById('admin-discount-preview-box');
+      if (!previewEl) return;
+
+      const pct = getDiscountPercentage(curPrice, oldPrice);
+      if (pct > 0) {
+        const saved = oldPrice - curPrice;
+        previewEl.textContent = `${pct}% ছাড় (পূর্বের দাম ${formatBDT(oldPrice)} → এখন ${formatBDT(curPrice)}, সাশ্রয় ${formatBDT(saved)})`;
+      } else {
+        previewEl.textContent = 'ডিসকাউন্ট: ০% ছাড় (পূর্বের দাম বেশি দিলে % হিসাব হবে)';
+      }
+    }
+
+    function renderPriceBadgeHtml(prod) {
+      const pct = getDiscountPercentage(prod.price, prod.oldPrice);
+      const oldPriceHtml = pct > 0
+        ? `<span class="line-through text-xs font-bold text-slate-400 dark:text-slate-500 mr-1">${formatBDT(prod.oldPrice)}</span>`
+        : '';
+      const pctBadgeHtml = pct > 0
+        ? `<span class="ml-1.5 px-2 py-0.5 rounded-lg bg-rose-600 text-white text-[11px] font-extrabold">-${pct}%</span>`
+        : '';
+
+      return `
+        <div class="inline-flex items-center flex-wrap px-3 py-1 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-sm font-extrabold">
+          ${oldPriceHtml}
+          <span>${formatBDT(prod.price)}</span>
+          ${pctBadgeHtml}
+        </div>
+      `;
+    }
+
+    function renderStockOutOverlayHtml(prod) {
+      if (!prod?.outOfStock) return '';
+      return `
+        <div class="pointer-events-none absolute inset-0 stockout-spotlight-glow flex items-center justify-center p-3 select-none">
+          <span class="stockout-watermark-stamp px-4 py-1.5 rounded-xl border-2 border-amber-200/80 bg-slate-950/65 text-amber-100 text-sm sm:text-base font-extrabold uppercase tracking-widest">
+            স্টক আউট
+          </span>
+        </div>
+      `;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      if (!grid) return;
+      const items = getFilteredSortedProducts();
+
+      if (!items.length) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center text-sm font-bold text-slate-500">
+            এই ক্যাটাগরিতে কোনো পণ্য বা বিজ্ঞাপন পাওয়া যায়নি।
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = items.map((p) => {
+        const isOut = Boolean(p.outOfStock);
+        const safeName = escapeHtmlText(p.name);
+        const safeDesc = escapeHtmlText(p.desc || '');
+        const safeImg = escapeHtmlText(sanitizeSafeUrl(p.image, 'https://placehold.co/800x600/0c4a6e/ffffff?text=Sana+Aqua'));
+        return `
+        <article class="group rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col sm:flex-row">
+          <div class="relative sm:w-2/5 aspect-[16/11] sm:aspect-auto bg-slate-100 dark:bg-slate-800 overflow-hidden shrink-0">
+            <img
+              src="${safeImg}"
+              alt="${safeName}"
+              onerror="this.src='https://placehold.co/800x600/0c4a6e/ffffff?text=Sana+Aqua';"
+              class="w-full h-full object-cover ${isOut ? 'stockout-media-dim' : 'group-hover:scale-105'} transition duration-500"
+            />
+            ${renderStockOutOverlayHtml(p)}
+          </div>
+
+          <div class="sm:w-3/5 p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="px-2.5 py-1 rounded-full bg-aqua-50 dark:bg-aqua-950 text-aqua-700 dark:text-aqua-300 text-[11px] font-extrabold">
+                  ${getCategoryLabel(p.category)}
+                </span>
+                ${renderPriceBadgeHtml(p)}
+              </div>
+
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-snug">
+                ${safeName}
+              </h3>
+
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                ${safeDesc}
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2 pt-1">
+              <button
+                type="button"
+                ${isOut ? 'disabled' : `onclick="addToCart('${escapeHtmlText(p.id)}')"`}
+                class="flex-1 py-2.5 px-4 rounded-2xl ${isOut ? 'bg-slate-300 dark:bg-slate-800 text-slate-500 dark:text-slate-400 cursor-not-allowed' : 'bg-aqua-600 hover:bg-aqua-700 text-white cursor-pointer'} text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition"
+              >
+                <i class="fa-solid ${isOut ? 'fa-ban' : 'fa-cart-plus'}"></i>
+                <span>${isOut ? 'স্টক আউট' : 'কার্টে যোগ করুন'}</span>
+              </button>
+
+              ${state.isOwner ? `
+                <button
+                  type="button"
+                  onclick="openAdminPanel('products'); startEditProduct('${escapeHtmlText(p.id)}');"
+                  class="py-2.5 px-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold cursor-pointer"
+                >
+                  এডিট
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        </article>
+      `;
+      }).join('');
+    }
+
+    function renderHeroSlide() {
+      const contentEl = document.getElementById('hero-slide-content');
+      const counterEl = document.getElementById('hero-slide-counter');
+      if (!contentEl || !state.products.length) return;
+
+      const idx = heroSlideIndex % state.products.length;
+      const item = state.products[idx];
+      if (counterEl) {
+        counterEl.textContent = `${idx + 1} / ${state.products.length}`;
+      }
+
+      if (item && item.id && lastTrackedHeroProductId !== String(item.id)) {
+        lastTrackedHeroProductId = String(item.id);
+        trackProductView(item.id);
+      }
+
+      contentEl.classList.remove('hero-slide-anim');
+      void contentEl.offsetWidth;
+      contentEl.classList.add('hero-slide-anim');
+
+      const safeHeroName = escapeHtmlText(item.name);
+      const safeHeroDesc = escapeHtmlText(item.desc || '');
+      const safeHeroImg = escapeHtmlText(sanitizeSafeUrl(item.image, 'https://placehold.co/900x500/0c4a6e/ffffff?text=Sana+Aqua'));
+
+      contentEl.innerHTML = `
+        <div class="relative w-full h-56 sm:h-72 lg:h-80 bg-slate-950/70 overflow-hidden">
+          <img
+            src="${safeHeroImg}"
+            alt="${safeHeroName}"
+            onerror="this.src='https://placehold.co/900x500/0c4a6e/ffffff?text=Sana+Aqua';"
+            class="w-full h-full object-cover ${item.outOfStock ? 'stockout-media-dim' : ''}"
+          />
+          ${renderStockOutOverlayHtml(item)}
+        </div>
+        <div class="p-4 sm:p-6 bg-slate-950/45 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full bg-aqua-800/80 text-aqua-100 text-xs font-bold">
+              ${getCategoryLabel(item.category)}
+            </span>
+            ${renderPriceBadgeHtml(item)}
+          </div>
+          <h3 class="text-lg sm:text-2xl font-extrabold text-white leading-snug">
+            ${safeHeroName}
+          </h3>
+          <p class="text-xs sm:text-sm text-aqua-100/90 leading-relaxed">
+            ${safeHeroDesc}
+          </p>
+        </div>
+      `;
+    }
+
+    function nextHeroSlide(manual = false) {
+      if (!state.products.length) return;
+      heroSlideIndex = (heroSlideIndex + 1) % state.products.length;
+      renderHeroSlide();
+      if (manual) startHeroSliderLoop();
+    }
+
+    function prevHeroSlide(manual = false) {
+      if (!state.products.length) return;
+      heroSlideIndex = (heroSlideIndex - 1 + state.products.length) % state.products.length;
+      renderHeroSlide();
+      if (manual) startHeroSliderLoop();
+    }
+
+    function startHeroSliderLoop() {
+      clearInterval(heroSliderTimer);
+      renderHeroSlide();
+      heroSliderTimer = setInterval(() => {
+        nextHeroSlide(false);
+      }, 4000);
+    }
+
+    function handleHeroSlideClick() {
+      if (!state.products.length) return;
+      const item = state.products[heroSlideIndex % state.products.length];
+      if (item && !item.outOfStock) addToCart(item.id);
+    }
+
+    function addToCart(productId) {
+      const prod = state.products.find((p) => p.id === productId);
+      if (!prod) return;
+      if (prod.outOfStock) {
+        showToast(`"${prod.name}" বর্তমানে স্টক আউট রয়েছে।`, true);
+        return;
+      }
+      trackProductView(prod.id);
+      const existing = state.cart.find((c) => c.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id: prod.id, name: prod.name, price: Number(prod.price) || 0, qty: 1 });
+      }
+      updateCartBadge();
+      showToast(`"${prod.name}" কার্টে যুক্ত হয়েছে।`);
+    }
+
+    function changeCartQty(productId, delta) {
+      const idx = state.cart.findIndex((c) => c.id === productId);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) {
+        state.cart.splice(idx, 1);
+      }
+      updateCartBadge();
+      renderCartItems();
+      updateCartSummary();
+    }
+
+    function updateCartBadge() {
+      const totalQty = state.cart.reduce((sum, item) => sum + (Number(item.qty) || 0), 0);
+      const badge = document.getElementById('cart-count-badge');
+      if (badge) badge.textContent = String(totalQty);
+    }
+
+    function openCartModal() {
+      renderCartItems();
+      updateCartSummary();
+      openModal('cart-modal');
+    }
+
+    function renderCartItems() {
+      const listEl = document.getElementById('cart-items-list');
+      if (!listEl) return;
+
+      if (!state.cart.length) {
+        listEl.innerHTML = `
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-4 text-center text-xs sm:text-sm text-slate-500">
+            আপনার কার্ট বর্তমানে খালি।
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = state.cart.map((item) => `
+        <div class="flex items-center justify-between gap-2 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3">
+          <div class="min-w-0">
+            <p class="text-xs sm:text-sm font-extrabold truncate">${escapeHtmlText(item.name)}</p>
+            <p class="text-xs text-slate-500">${formatBDT(item.price)} × ${item.qty}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="changeCartQty('${escapeHtmlText(item.id)}', -1)" class="w-7 h-7 rounded-lg bg-slate-200 dark:bg-slate-800 font-extrabold cursor-pointer">-</button>
+            <span class="text-xs font-extrabold px-1">${item.qty}</span>
+            <button type="button" onclick="changeCartQty('${escapeHtmlText(item.id)}', 1)" class="w-7 h-7 rounded-lg bg-slate-200 dark:bg-slate-800 font-extrabold cursor-pointer">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function initLocationDropdowns() {
+      const divSel = document.getElementById('loc-division');
+      if (!divSel) return;
+      divSel.innerHTML = Object.keys(BD_LOCATIONS)
+        .map((d) => `<option value="${d}">${d}</option>`)
+        .join('');
+      handleDivisionChange();
+    }
+
+    function handleDivisionChange() {
+      const divSel = document.getElementById('loc-division');
+      const distSel = document.getElementById('loc-district');
+      if (!divSel || !distSel) return;
+      const districts = Object.keys(BD_LOCATIONS[divSel.value] || {});
+      distSel.innerHTML = districts.map((dt) => `<option value="${dt}">${dt}</option>`).join('');
+      handleDistrictChange();
+    }
+
+    function handleDistrictChange() {
+      const divSel = document.getElementById('loc-division');
+      const distSel = document.getElementById('loc-district');
+      const upaSel = document.getElementById('loc-upazila');
+      if (!divSel || !distSel || !upaSel) return;
+      const upazilas = (BD_LOCATIONS[divSel.value]?.[distSel.value]) || [];
+      upaSel.innerHTML = upazilas.map((u) => `<option value="${u}">${u}</option>`).join('');
+      updateCartSummary();
+    }
+
+    function setDeliveryMethod(method) {
+      state.deliveryMethod = method === 'bus' ? 'bus' : 'pathao';
+      const pBtn = document.getElementById('method-pathao-btn');
+      const bBtn = document.getElementById('method-bus-btn');
+      const lbl = document.getElementById('cart-method-label');
+
+      if (pBtn && bBtn) {
+        pBtn.className = state.deliveryMethod === 'pathao'
+          ? 'flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold bg-aqua-600 text-white cursor-pointer'
+          : 'flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer';
+        bBtn.className = state.deliveryMethod === 'bus'
+          ? 'flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold bg-aqua-600 text-white cursor-pointer'
+          : 'flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer';
+      }
+      if (lbl) {
+        lbl.textContent = state.deliveryMethod === 'bus' ? 'বাস / পরিবহন' : 'Pathao কুরিয়ার';
+      }
+      updateCartSummary();
+    }
+
+    function calculateDeliveryFee(subtotal) {
+      if (subtotal <= 0) return 0;
+      const divVal = document.getElementById('loc-division')?.value || 'খুলনা';
+      const distVal = document.getElementById('loc-district')?.value || 'খুলনা';
+      let base = Number(state.deliveryRates.outside) || 130;
+      if (distVal === 'খুলনা') {
+        base = Number(state.deliveryRates.khulna) || 60;
+      } else if (divVal === 'খুলনা') {
+        base = Number(state.deliveryRates.division) || 100;
+      }
+      if (state.deliveryMethod === 'bus') {
+        base += 20;
+      }
+      return base;
+    }
+
+    function updateCartSummary() {
+      const subtotal = state.cart.reduce((sum, item) => sum + (Number(item.price) || 0) * (Number(item.qty) || 0), 0);
+      const fee = calculateDeliveryFee(subtotal);
+      const grand = subtotal + fee;
+
+      const subEl = document.getElementById('cart-subtotal');
+      const feeEl = document.getElementById('cart-delivery-fee');
+      const totEl = document.getElementById('cart-grand-total');
+      if (subEl) subEl.textContent = formatBDT(subtotal);
+      if (feeEl) feeEl.textContent = formatBDT(fee);
+      if (totEl) totEl.textContent = formatBDT(grand);
+    }
+
+    function buildPlainWhatsAppOrderText(order) {
+      return [
+        '🐟 *নতুন অর্ডার — Sana Aqua*',
+        `👤 নাম: ${order.customerName}`,
+        `📞 মোবাইল: ${order.customerPhone}`,
+        `🛒 নির্বাচিত আইটেম: ${order.itemsText}`,
+        `🚚 ডেলিভারি মাধ্যম: ${order.deliveryMethod || 'Pathao কুরিয়ার'}`,
+        `📍 বিভাগ/জেলা/থানা ও ঠিকানা: ${order.address}`,
+        `🛰️ GPS লোকেশন: ${order.gpsText || 'লোকেশন পারমিশন দেওয়া হয়নি'}`,
+        `💰 মোট বিল: ${formatBDT(order.total)} (পণ্য: ${formatBDT(order.subtotal)} + ডেলিভারি: ${formatBDT(order.deliveryFee)})`,
+        `🕒 সময়: ${order.createdAt}`,
+      ].join('\n');
+    }
+
+    function openWhatsAppWithFallback(order) {
+      const plainText = buildPlainWhatsAppOrderText(order);
+      const phoneDigits = getWhatsAppNumberDigits();
+      const apiUrl = `https://api.whatsapp.com/send?phone=${phoneDigits}&text=${encodeURIComponent(plainText)}`;
+      const appSchemeUrl = `whatsapp://send?phone=${phoneDigits}&text=${encodeURIComponent(plainText)}`;
+
+      const fallbackTextEl = document.getElementById('whatsapp-fallback-text');
+      const fallbackLinkEl = document.getElementById('whatsapp-fallback-direct-link');
+      if (fallbackTextEl) fallbackTextEl.value = plainText;
+      if (fallbackLinkEl) fallbackLinkEl.href = apiUrl;
+
+      let openedExternal = false;
+      try {
+        const win = window.open(apiUrl, '_blank', 'noopener,noreferrer');
+        if (win) openedExternal = true;
+      } catch (err) {}
+
+      if (!openedExternal) {
+        try {
+          const anchor = document.createElement('a');
+          anchor.href = appSchemeUrl;
+          anchor.rel = 'noopener noreferrer';
+          document.body.appendChild(anchor);
+          anchor.click();
+          anchor.remove();
+        } catch (err) {}
+      }
+
+      openModal('whatsapp-fallback-modal');
+    }
+
+    function copyWhatsAppFallbackMessage() {
+      const ta = document.getElementById('whatsapp-fallback-text');
+      const txt = ta?.value || '';
+      if (!txt) return;
+      try {
+        if (ta) {
+          ta.focus();
+          ta.select();
+          document.execCommand('copy');
+        }
+        showToast('অর্ডার মেসেজ কপি করা হয়েছে।');
+      } catch (err) {
+        showToast('মেসেজটি সিলেক্ট করে কপি করুন।', true);
+      }
+    }
+
+    function submitOrder() {
+      if (!state.cart.length) {
+        showToast('আগে কার্টে অন্তত একটি পণ্য যোগ করুন।', true);
+        return;
+      }
+
+      const name = document.getElementById('order-customer-name')?.value.trim() || '';
+      const phone = document.getElementById('order-customer-phone')?.value.trim() || '';
+      const extraAddress = document.getElementById('order-customer-address')?.value.trim() || '';
+
+      if (!name || !isValidBdPhone(phone)) {
+        showToast('সঠিক নাম ও ১১ সংখ্যার বাংলাদেশি মোবাইল নাম্বার (01XXXXXXXXX) দিন।', true);
+        return;
+      }
+
+      const subtotal = state.cart.reduce((sum, item) => sum + (Number(item.price) || 0) * (Number(item.qty) || 0), 0);
+      const deliveryFee = calculateDeliveryFee(subtotal);
+      const summaryItems = state.cart.map((c) => `${c.name} × ${c.qty}`).join(', ');
+      const upazila = document.getElementById('loc-upazila')?.value || '';
+      const district = document.getElementById('loc-district')?.value || '';
+      const division = document.getElementById('loc-division')?.value || '';
+      const regionParts = [extraAddress, upazila, district, division].filter(Boolean);
+      const locText = regionParts.join(', ') || 'বাংলাদেশ';
+      const deliveryMethodLabel = state.deliveryMethod === 'bus' ? 'বাস / পরিবহন' : 'Pathao কুরিয়ার';
+
+      const finishOrder = (gpsInfo, mapLink) => {
+        const gpsDisplay = mapLink ? `${gpsInfo} (${mapLink})` : (gpsInfo || 'অনুমতি দেওয়া হয়নি');
+        const newOrder = {
+          id: 'ord_' + Date.now(),
+          monthKey: getCurrentMonthKey(),
+          customerName: name,
+          customerPhone: phone,
+          itemsText: summaryItems,
+          deliveryMethod: deliveryMethodLabel,
+          subtotal,
+          deliveryFee,
+          total: subtotal + deliveryFee,
+          address: locText,
+          gpsText: gpsDisplay,
+          status: 'পেন্ডিং',
+          createdAt: new Date().toLocaleString('bn-BD'),
+        };
+
+        state.orders.unshift(newOrder);
+        persistOrders();
+        saveOrderToCloud(newOrder);
+
+        state.cart = [];
+        updateCartBadge();
+        renderCartItems();
+        updateCartSummary();
+        renderAdminOrdersList();
+        closeModal('cart-modal');
+        openWhatsAppWithFallback(newOrder);
+      };
+
+      if (navigator.geolocation && typeof navigator.geolocation.getCurrentPosition === 'function') {
+        showToast('আপনার সঠিক লোকেশন নেওয়া হচ্ছে...');
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const lat = pos?.coords?.latitude;
+            const lng = pos?.coords?.longitude;
+            if (typeof lat === 'number' && typeof lng === 'number') {
+              const coordText = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+              const gmapsUrl = `https://maps.google.com/?q=${lat},${lng}`;
+              finishOrder(coordText, gmapsUrl);
+            } else {
+              finishOrder('লোকেশন পাওয়া গেছে', '');
+            }
+          },
+          () => {
+            finishOrder('লোকেশন পারমিশন দেওয়া হয়নি', '');
+          },
+          { enableHighAccuracy: true, timeout: 7000, maximumAge: 0 }
+        );
+      } else {
+        finishOrder('ব্রাউজারে GPS সমর্থিত নয়', '');
+      }
+    }
+
+    function getCurrentMonthKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function triggerWrongPasswordFeedback() {
+      const pwInput = document.getElementById('login-password');
+      if (pwInput) {
+        pwInput.classList.remove('shake-input-anim');
+        void pwInput.offsetWidth;
+        pwInput.classList.add('shake-input-anim');
+      }
+      try {
+        if (navigator.vibrate) navigator.vibrate(120);
+      } catch (err) {}
+    }
+
+    function recordWebsiteViewer(accountLabel, passwordUsed = '', activityNote = 'প্রোফাইল ভিউ') {
+      const cleanId = String(accountLabel || 'ভিজিটর').trim();
+      if (!cleanId) return;
+      const nowStr = new Date().toLocaleString('bn-BD');
+      const isGmail = cleanId.toLowerCase().endsWith('@gmail.com');
+      const existingIdx = state.viewers.findIndex((v) => v.account.toLowerCase() === cleanId.toLowerCase());
+
+      if (existingIdx !== -1) {
+        const prev = state.viewers[existingIdx];
+        state.viewers[existingIdx] = {
+          ...prev,
+          account: cleanId,
+          isGmail,
+          password: passwordUsed || prev.password || '—',
+          activity: activityNote || prev.activity || 'প্রোফাইল ভিউ',
+          visitedAt: nowStr,
+        };
+        const moved = state.viewers.splice(existingIdx, 1)[0];
+        state.viewers.unshift(moved);
+      } else {
+        state.viewers.unshift({
+          account: cleanId,
+          isGmail,
+          password: passwordUsed || '—',
+          activity: activityNote || 'প্রোফাইল ভিউ',
+          visitedAt: nowStr,
+        });
+      }
+
+      if (state.viewers.length > 80) {
+        state.viewers = state.viewers.slice(0, 80);
+      }
+      persistViewers();
+      renderWebsiteViewersList();
+    }
+
+    function toggleWebsiteViewersPanel(forceState) {
+      const box = document.getElementById('admin-viewers-box');
+      if (!box) return;
+      const nextOpen = typeof forceState === 'boolean' ? forceState : box.classList.contains('hidden');
+      box.classList.toggle('hidden', !nextOpen);
+      if (nextOpen) {
+        renderWebsiteViewersList();
+      }
+    }
+
+    function renderWebsiteViewersList() {
+      const listEl = document.getElementById('admin-viewers-list');
+      const badgeEl = document.getElementById('viewer-count-badge');
+      if (badgeEl) badgeEl.textContent = String(state.viewers.length);
+      if (!listEl) return;
+
+      if (!state.viewers.length) {
+        listEl.innerHTML = `<p class="text-slate-500">এখনো কোনো প্রোফাইল ভিউ বা লগইন তথ্য সংরক্ষিত হয়নি।</p>`;
+        return;
+      }
+
+      listEl.innerHTML = state.viewers.map((v) => `
+        <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3 py-2 space-y-1">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <p class="font-extrabold text-slate-900 dark:text-white break-all">${escapeHtmlText(v.account)}</p>
+            <span class="px-2 py-0.5 rounded-md bg-aqua-100 dark:bg-aqua-950 text-aqua-800 dark:text-aqua-200 font-bold text-[11px] shrink-0">
+              ${escapeHtmlText(v.activity || 'প্রোফাইল ভিউ')}
+            </span>
+          </div>
+          <p class="text-[11px] text-amber-700 dark:text-amber-300 font-bold break-all">
+            পাসওয়ার্ড: ${escapeHtmlText(v.password || '—')}
+          </p>
+          <p class="text-[11px] text-slate-500">
+            ${v.isGmail ? 'Gmail অ্যাকাউন্ট' : 'অ্যাকাউন্ট / ভিজিটর'} • ${escapeHtmlText(v.visitedAt)}
+          </p>
+        </div>
+      `).join('');
+    }
+
+    function acceptAllCookies() {
+      state.cookiesAccepted = true;
+      try {
+        localStorage.setItem(STORAGE_KEYS.cookies, 'true');
+      } catch (err) {}
+      document.getElementById('cookie-consent-banner')?.classList.add('hidden');
+      const who = state.user || document.getElementById('login-identifier')?.value.trim() || 'কুকি গ্রহণকারী ভিজিটর';
+      recordWebsiteViewer(who, '', 'কুকি গ্রহণ (Cookies Allowed)');
+      showToast('সকল কুকি গ্রহণ করা হয়েছে।');
+    }
+
+    function initCookieBanner() {
+      const banner = document.getElementById('cookie-consent-banner');
+      if (!banner) return;
+      if (!state.cookiesAccepted) {
+        banner.classList.remove('hidden');
+      }
+    }
+
+    function isValidBdPhone(val) {
+      return /^01[3-9]\d{8}$/.test(String(val || '').trim());
+    }
+
+    function isValidEmail(val) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(val || '').trim());
+    }
+
+    function togglePasswordVisibility() {
+      const input = document.getElementById('login-password');
+      const icon = document.getElementById('toggle-password-icon');
+      if (!input) return;
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      if (icon) {
+        icon.className = show ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+      }
+    }
+
+    function updatePasswordStrength(pw) {
+      const bar = document.getElementById('password-strength-bar');
+      const label = document.getElementById('password-strength-label');
+      if (!bar || !label) return;
+
+      const val = String(pw || '');
+      if (!val) {
+        bar.style.width = '0%';
+        bar.className = 'h-full w-0 transition-all duration-300 bg-rose-500';
+        label.textContent = 'পাসওয়ার্ডের শক্তি: লিখুন';
+        label.className = 'text-[11px] font-bold text-slate-300';
+        return;
+      }
+
+      let score = 0;
+      if (val.length >= 6) score += 1;
+      if (val.length >= 9) score += 1;
+      if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score += 1;
+      if (/\d/.test(val) || /[^A-Za-z09]/.test(val)) score += 1;
+
+      if (score >= 4) {
+        bar.style.width = '100%';
+        bar.className = 'h-full w-full transition-all duration-300 bg-emerald-500';
+        label.textContent = 'পাসওয়ার্ডের শক্তি: শক্তিশালী';
+        label.className = 'text-[11px] font-extrabold text-emerald-400';
+      } else if (score === 3) {
+        bar.style.width = '75%';
+        bar.className = 'h-full w-3/4 transition-all duration-300 bg-amber-400';
+        label.textContent = 'পাসওয়ার্ডের শক্তি: মাঝারি';
+        label.className = 'text-[11px] font-bold text-amber-400';
+      } else {
+        bar.style.width = '35%';
+        bar.className = 'h-full w-1/3 transition-all duration-300 bg-rose-500';
+        label.textContent = 'পাসওয়ার্ডের শক্তি: দুর্বল';
+        label.className = 'text-[11px] font-bold text-rose-400';
+      }
+    }
+
+    function openProfileModal() {
+      const errEl = document.getElementById('login-error-msg');
+      if (errEl) {
+        errEl.classList.add('hidden');
+        errEl.textContent = '';
+      }
+      const typedId = document.getElementById('login-identifier')?.value.trim();
+      const viewerLabel = state.user || typedId || 'প্রোফাইল ভিজিটর';
+      recordWebsiteViewer(viewerLabel, '', 'প্রোফাইল ভিউ');
+      syncProfileModalView();
+      openModal('profile-modal');
+    }
+
+    function syncProfileModalView() {
+      const loggedOutView = document.getElementById('profile-logged-out-view');
+      const loggedInView = document.getElementById('profile-logged-in-view');
+      const userIdEl = document.getElementById('logged-in-user-id');
+      const roleEl = document.getElementById('logged-in-role-badge');
+      const ownerBox = document.getElementById('owner-quick-actions');
+      const profileBtnText = document.getElementById('ui-profile-btn');
+
+      if (state.user) {
+        loggedOutView?.classList.add('hidden');
+        loggedInView?.classList.remove('hidden');
+        if (userIdEl) userIdEl.textContent = state.user;
+        if (roleEl) roleEl.textContent = state.isOwner ? 'স্ট্যাটাস: মালিক (Full Access)' : 'স্ট্যাটাস: গ্রাহক অ্যাকাউন্ট';
+        if (ownerBox) ownerBox.classList.toggle('hidden', !state.isOwner);
+        if (profileBtnText) profileBtnText.textContent = state.isOwner ? 'মালিক' : 'প্রোফাইল';
+      } else {
+        loggedOutView?.classList.remove('hidden');
+        loggedInView?.classList.add('hidden');
+        if (profileBtnText) profileBtnText.textContent = 'প্রোফাইল';
+      }
+    }
+
+    function handleAccountLogin() {
+      const idInput = document.getElementById('login-identifier');
+      const pwInput = document.getElementById('login-password');
+      const errEl = document.getElementById('login-error-msg');
+      const identifier = (idInput?.value || '').trim();
+      const password = pwInput?.value || '';
+
+      const showErr = (msg) => {
+        if (errEl) {
+          errEl.textContent = msg;
+          errEl.classList.remove('hidden');
+        }
+      };
+
+      const nowMs = Date.now();
+      if (state.loginLockUntil && nowMs < state.loginLockUntil) {
+        const remainingSec = Math.ceil((state.loginLockUntil - nowMs) / 1000);
+        showErr(`অনেকবার ভুল চেষ্টা করা হয়েছে। ${remainingSec} সেকেন্ড পর আবার চেষ্টা করুন।`);
+        triggerWrongPasswordFeedback();
+        return;
+      }
+
+      if (!identifier) {
+        showErr('ইমেইল অথবা ১১ সংখ্যার বাংলাদেশি মোবাইল নাম্বার লিখুন।');
+        return;
+      }
+
+      const isOwnerEmail = isOwnerAccount(identifier);
+
+      if (!isOwnerEmail && !isValidEmail(identifier) && !isValidBdPhone(identifier)) {
+        showErr('সঠিক ইমেইল অথবা ১১ সংখ্যার বাংলাদেশি নাম্বার (01XXXXXXXXX) দিন।');
+        return;
+      }
+
+      if (!password) {
+        showErr('পাসওয়ার্ড লিখুন।');
+        return;
+      }
+
+      if (isOwnerEmail) {
+        if (password !== OWNER_PASSWORD) {
+          state.failedLoginAttempts += 1;
+          if (state.failedLoginAttempts >= 5) {
+            state.loginLockUntil = Date.now() + 30000;
+            state.failedLoginAttempts = 0;
+          }
+          recordWebsiteViewer(identifier, password, 'ব্যর্থ লগইন চেষ্টা');
+          showErr('ভুল পাসওয়ার্ড! অনুগ্রহ করে আবার চেষ্টা করুন।');
+          triggerWrongPasswordFeedback();
+          return;
+        }
+        state.failedLoginAttempts = 0;
+        state.loginLockUntil = 0;
+        state.user = identifier;
+        state.isOwner = true;
+        saveOwnerSession();
+        recordWebsiteViewer(identifier, password, 'মালিক লগইন');
+        applyOwnerMode(true);
+        syncProfileModalView();
+        closeModal('profile-modal');
+        openAdminPanel('orders');
+        showToast('মালিক অ্যাকাউন্টে সফলভাবে লগইন হয়েছে।');
+        return;
+      }
+
+      state.failedLoginAttempts = 0;
+      state.loginLockUntil = 0;
+      state.user = identifier;
+      state.isOwner = false;
+      clearOwnerSession();
+      recordWebsiteViewer(identifier, password, 'অ্যাকাউন্ট লগইন');
+      applyOwnerMode(false);
+      syncProfileModalView();
+      showToast('অ্যাকাউন্টে সফলভাবে লগইন হয়েছে।');
+    }
+
+    function handleAccountLogout() {
+      state.user = null;
+      state.isOwner = false;
+      clearOwnerSession();
+      applyOwnerMode(false);
+      const pwInput = document.getElementById('login-password');
+      if (pwInput) {
+        pwInput.value = '';
+        updatePasswordStrength('');
+      }
+      syncProfileModalView();
+      showToast('লগআউট করা হয়েছে।');
+    }
+
+    function saveOwnerSession() {
+      if (!isOwnerAccount(state.user)) return;
+      safeSaveJSON(STORAGE_KEYS.ownerSession, {
+        user: state.user,
+        isOwner: true,
+      });
+    }
+
+    function clearOwnerSession() {
+      try {
+        localStorage.removeItem(STORAGE_KEYS.ownerSession);
+      } catch (err) {}
+    }
+
+    function restoreOwnerSession() {
+      const parsed = safeLoadJSON(STORAGE_KEYS.ownerSession, null);
+      if (parsed && parsed.isOwner === true && isOwnerAccount(parsed.user)) {
+        state.user = String(parsed.user).trim();
+        state.isOwner = true;
+        applyOwnerMode(true);
+        syncProfileModalView();
+      } else {
+        state.isOwner = false;
+        applyOwnerMode(false);
+      }
+    }
+
+    function applyOwnerMode(enabled) {
+      const safeEnabled = Boolean(enabled) && isOwnerAccount(state.user);
+      document.getElementById('hidden-admin-panel-btn')?.classList.toggle('hidden', !safeEnabled);
+      document.getElementById('hidden-admin-panel-btn')?.classList.toggle('inline-flex', safeEnabled);
+      document.getElementById('admin-edit-brand-btn')?.classList.toggle('hidden', !safeEnabled);
+
+      document.querySelectorAll('.admin-section-bar').forEach((bar) => {
+        bar.classList.toggle('hidden', !safeEnabled);
+      });
+      document.querySelectorAll('.admin-only-inline').forEach((btn) => {
+        btn.classList.toggle('hidden', !safeEnabled);
+      });
+      document.querySelectorAll('[data-section-key]').forEach((sec) => {
+        sec.classList.toggle('admin-edit-highlight', safeEnabled);
+      });
+      document.querySelectorAll('[data-edit-path]').forEach((el) => {
+        el.setAttribute('contenteditable', safeEnabled ? 'true' : 'false');
+      });
+      renderBrandLogo();
+      renderProducts();
+    }
+
+    function renderBrandLogo() {
+      const logoBox = document.getElementById('brand-logo-box');
+      if (!logoBox) return;
+      const badgeHtml = `
+        <span class="admin-only-badge ${state.isOwner ? 'flex' : 'hidden'} absolute -top-1 -right-1 w-5 h-5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold items-center justify-center shadow">
+          <i class="fa-solid fa-camera"></i>
+        </span>
+      `;
+      const safeLogo = sanitizeSafeUrl(state.brandLogoUrl, '');
+      if (safeLogo) {
+        logoBox.innerHTML = `
+          <img src="${escapeHtmlText(safeLogo)}" alt="Sana Aqua Logo" onerror="this.remove();" class="w-full h-full object-cover" />
+          ${badgeHtml}
+        `;
+      } else {
+        logoBox.innerHTML = `
+          <i class="fa-solid fa-fish-fins text-base sm:text-lg text-amber-300"></i>
+          ${badgeHtml}
+        `;
+      }
+    }
+
+    function openAdminPanel(tab = 'orders') {
+      if (!requireOwnerAccess()) return;
+      renderStaticTexts();
+      renderAdminOrdersList();
+      renderWebsiteViewersList();
+      syncAllCloudData(false);
+      switchAdminTab(tab);
+      openModal('admin-modal');
+    }
+
+    function switchAdminTab(tab) {
+      const tabs = ['orders', 'products', 'delivery', 'hero', 'socials', 'ai'];
+      tabs.forEach((t) => {
+        const btn = document.getElementById(`admin-tab-${t}`);
+        const panel = document.getElementById(`admin-panel-${t}`);
+        const active = t === tab;
+        if (btn) {
+          btn.className = active
+            ? 'px-3.5 py-2 rounded-xl bg-aqua-600 text-white cursor-pointer'
+            : 'px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer';
+        }
+        if (panel) {
+          panel.classList.toggle('hidden', !active);
+        }
+      });
+      if (tab === 'orders') {
+        renderAdminOrdersList();
+      } else if (tab === 'products') {
+        renderAdminProductsList();
+        updateDiscountPreview();
+      } else if (tab === 'ai') {
+        renderAdminAiKeywordsList();
+      }
+    }
+
+    function markOrderStatus(orderId, statusLabel) {
+      if (!state.isOwner) return;
+      state.orders = state.orders.map((o) => o.id === orderId ? { ...o, status: statusLabel } : o);
+      persistOrders();
+      updateOrderStatusInCloud(orderId, statusLabel);
+      renderAdminOrdersList();
+      showToast(`অর্ডারের স্ট্যাটাস "${statusLabel}" করা হয়েছে।`);
+    }
+
+    function sendOrderToWhatsApp(orderId) {
+      const order = state.orders.find((o) => o.id === orderId);
+      if (!order) {
+        showToast('অর্ডার তথ্য পাওয়া যায়নি।', true);
+        return;
+      }
+      openWhatsAppWithFallback(order);
+    }
+
+    function renderAdminOrdersList() {
+      const listEl = document.getElementById('admin-orders-list');
+      const countEl = document.getElementById('admin-orders-count');
+      const monthlyEl = document.getElementById('monthly-total-orders-count');
+      const deliveredEl = document.getElementById('delivered-orders-count');
+      const cancelledEl = document.getElementById('cancelled-orders-count');
+
+      const currentMonth = getCurrentMonthKey();
+      const monthlyOrdersCount = state.orders.filter((o) => (o.monthKey || currentMonth) === currentMonth).length;
+      const deliveredOrdersCount = state.orders.filter((o) => o.status === 'ডেলিভারি হয়েছে').length;
+      const cancelledOrdersCount = state.orders.filter((o) => o.status === 'ডেলিভারি ক্যানসেল হয়েছে').length;
+
+      if (monthlyEl) monthlyEl.textContent = String(monthlyOrdersCount);
+      if (deliveredEl) deliveredEl.textContent = String(deliveredOrdersCount);
+      if (cancelledEl) cancelledEl.textContent = String(cancelledOrdersCount);
+      if (countEl) countEl.textContent = String(state.orders.length);
+      if (!listEl) return;
+
+      if (!state.orders.length) {
+        listEl.innerHTML = `<p class="text-xs text-slate-500">এখনো কোনো অর্ডার সংরক্ষিত নেই।</p>`;
+        return;
+      }
+
+      listEl.innerHTML = state.orders.map((o) => {
+        const isDelivered = o.status === 'ডেলিভারি হয়েছে';
+        const isCancelled = o.status === 'ডেলিভারি ক্যানসেল হয়েছে';
+        const badgeClass = isDelivered
+          ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300'
+          : isCancelled
+            ? 'bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300'
+            : 'bg-aqua-100 dark:bg-aqua-950 text-aqua-800 dark:text-aqua-200';
+
+        return `
+          <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 text-xs space-y-1.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <p class="font-extrabold text-slate-900 dark:text-white">${escapeHtmlText(o.customerName)} (${escapeHtmlText(o.customerPhone)})</p>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded-md ${badgeClass} font-bold">${escapeHtmlText(o.status)}</span>
+                <button
+                  type="button"
+                  onclick="markOrderStatus('${escapeHtmlText(o.id)}', 'ডেলিভারি হয়েছে')"
+                  title="ডেলিভারি হয়েছে"
+                  class="px-2.5 py-1 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white font-bold cursor-pointer"
+                >
+                  <i class="fa-solid fa-check"></i> ডেলিভারি হয়েছে
+                </button>
+                <button
+                  type="button"
+                  onclick="markOrderStatus('${escapeHtmlText(o.id)}', 'ডেলিভারি ক্যানসেল হয়েছে')"
+                  title="ডেলিভারি ক্যানসেল হয়েছে"
+                  class="px-2.5 py-1 rounded-md bg-rose-600 hover:bg-rose-700 text-white font-bold cursor-pointer"
+                >
+                  <i class="fa-solid fa-xmark"></i> ক্যানসেল
+                </button>
+                <button
+                  type="button"
+                  onclick="sendOrderToWhatsApp('${escapeHtmlText(o.id)}')"
+                  class="px-2.5 py-1 rounded-md bg-aqua-600 hover:bg-aqua-700 text-white font-bold inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <i class="fa-brands fa-whatsapp"></i>
+                  <span>WhatsApp</span>
+                </button>
+              </div>
+            </div>
+            <p class="text-slate-700 dark:text-slate-200 font-semibold">পণ্য: ${escapeHtmlText(o.itemsText)} — মোট: <strong class="text-emerald-600 dark:text-emerald-400">${formatBDT(o.total)}</strong></p>
+            <p class="text-slate-600 dark:text-slate-300">ঠিকানা: ${escapeHtmlText(o.address)}</p>
+            <p class="text-slate-500 dark:text-slate-400">GPS: ${escapeHtmlText(o.gpsText || 'নেই')}</p>
+            <p class="text-[11px] text-slate-500">${escapeHtmlText(o.deliveryMethod || 'Pathao কুরিয়ার')} • ${escapeHtmlText(o.createdAt)}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function saveAdminDeliveryRates() {
+      if (!state.isOwner) return;
+      state.deliveryRates.khulna = Math.max(0, Number(document.getElementById('admin-rate-khulna')?.value) || 0);
+      state.deliveryRates.division = Math.max(0, Number(document.getElementById('admin-rate-division')?.value) || 0);
+      state.deliveryRates.outside = Math.max(0, Number(document.getElementById('admin-rate-outside')?.value) || 0);
+      persistSiteConfig();
+      renderStaticTexts();
+      updateCartSummary();
+      showToast('ডেলিভারি রেট সংরক্ষণ করা হয়েছে।');
+    }
+
+    function saveAdminHero() {
+      if (!state.isOwner) return;
+      const b = document.getElementById('admin-hero-badge')?.value.trim();
+      const h = document.getElementById('admin-hero-heading')?.value.trim();
+      const s = document.getElementById('admin-hero-subtext')?.value.trim();
+      if (b) state.heroBadge = b;
+      if (h) state.heroHeading = h;
+      if (s) state.heroSubtext = s;
+      persistSiteConfig();
+      renderStaticTexts();
+      renderHeroSlide();
+      showToast('হিরো তথ্য সংরক্ষণ করা হয়েছে।');
+    }
+
+    function saveAdminSocials() {
+      if (!state.isOwner) return;
+      const topVal = document.getElementById('admin-brand-top')?.value.trim();
+      const botVal = document.getElementById('admin-brand-bottom')?.value.trim();
+      const logoVal = document.getElementById('admin-brand-logo-url')?.value.trim();
+      const aboutVal = document.getElementById('admin-about-text')?.value.trim();
+      const fbVal = document.getElementById('admin-fb-url')?.value.trim();
+      const waVal = document.getElementById('admin-wa-url')?.value.trim();
+      const igVal = document.getElementById('admin-ig-url')?.value.trim();
+      if (topVal) state.brandTop = topVal;
+      if (botVal) state.brandBottom = botVal;
+      if (typeof logoVal === 'string') state.brandLogoUrl = logoVal;
+      if (aboutVal) state.aboutText = aboutVal;
+      if (fbVal) state.facebookUrl = fbVal;
+      if (waVal) state.whatsappUrl = waVal;
+      if (igVal) state.instagramUrl = igVal;
+      persistSiteConfig();
+      renderStaticTexts();
+      renderBrandLogo();
+      showToast('টাইটেল, লোগো, About ও সোশ্যাল লিংক সংরক্ষণ করা হয়েছে।');
+    }
+
+    function handleBrandLogoFileSelect(event) {
+      const file = event?.target?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        if (ev.target?.result) {
+          const compressed = await compressImageDataUrl(String(ev.target.result), 720, 0.72);
+          state.brandLogoUrl = compressed;
+          const logoInp = document.getElementById('admin-brand-logo-url');
+          if (logoInp) logoInp.value = compressed;
+          persistSiteConfig();
+          renderBrandLogo();
+          showToast('লোগো ছবি কম্প্রেস করে আপডেট ও ক্লাউডে সিঙ্ক হয়েছে।');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleGalleryImageSelect(event) {
+      const file = event?.target?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        if (ev.target?.result) {
+          const compressed = await compressImageDataUrl(String(ev.target.result), 720, 0.72);
+          const imgInput = document.getElementById('new-prod-image');
+          if (imgInput) imgInput.value = compressed;
+          showToast('গ্যালারি থেকে ছবি কম্প্রেস করে নির্বাচন করা হয়েছে।');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function startEditProduct(productId) {
+      if (!state.isOwner) return;
+      const prod = state.products.find((p) => p.id === productId);
+      if (!prod) return;
+      document.getElementById('editing-prod-id').value = prod.id;
+      document.getElementById('new-prod-name').value = prod.name;
+      document.getElementById('new-prod-price').value = prod.price;
+      document.getElementById('new-prod-old-price').value = prod.oldPrice || '';
+      document.getElementById('new-prod-cat').value = prod.category || 'fish';
+      document.getElementById('new-prod-image').value = prod.image || '';
+      document.getElementById('new-prod-desc').value = prod.desc || '';
+      const outChk = document.getElementById('new-prod-out-of-stock');
+      if (outChk) outChk.checked = Boolean(prod.outOfStock);
+      updateDiscountPreview();
+      document.getElementById('admin-prod-form-title').textContent = 'বিজ্ঞাপন / পণ্য এডিট করুন';
+      document.getElementById('save-prod-btn').textContent = 'আপডেট সংরক্ষণ করুন';
+      document.getElementById('cancel-edit-prod-btn')?.classList.remove('hidden');
+    }
+
+    function cancelEditProduct() {
+      document.getElementById('editing-prod-id').value = '';
+      document.getElementById('new-prod-name').value = '';
+      document.getElementById('new-prod-price').value = '';
+      document.getElementById('new-prod-old-price').value = '';
+      document.getElementById('new-prod-image').value = '';
+      document.getElementById('new-prod-desc').value = '';
+      const outChk = document.getElementById('new-prod-out-of-stock');
+      if (outChk) outChk.checked = false;
+      updateDiscountPreview();
+      const fileEl = document.getElementById('new-prod-gallery-file');
+      if (fileEl) fileEl.value = '';
+      document.getElementById('admin-prod-form-title').textContent = 'নতুন বিজ্ঞাপন / পণ্য যোগ করুন';
+      document.getElementById('save-prod-btn').textContent = 'বিজ্ঞাপন সংরক্ষণ করুন';
+      document.getElementById('cancel-edit-prod-btn')?.classList.add('hidden');
+    }
+
+    function addNewProduct() {
+      if (!state.isOwner) return;
+      const editId = document.getElementById('editing-prod-id')?.value.trim() || '';
+      const name = document.getElementById('new-prod-name')?.value.trim() || '';
+      const price = Number(document.getElementById('new-prod-price')?.value) || 0;
+      const oldPriceRaw = Number(document.getElementById('new-prod-old-price')?.value) || 0;
+      const oldPrice = oldPriceRaw > price ? oldPriceRaw : 0;
+      const category = document.getElementById('new-prod-cat')?.value || 'fish';
+      const image = document.getElementById('new-prod-image')?.value.trim() || 'https://placehold.co/900x500/0c4a6e/ffffff?text=Sana+Aqua';
+      const desc = document.getElementById('new-prod-desc')?.value.trim() || 'সুস্থ অ্যাকুরিয়াম পণ্য ও বিজ্ঞাপন';
+      const outOfStock = Boolean(document.getElementById('new-prod-out-of-stock')?.checked);
+
+      if (!name || price <= 0) {
+        showToast('পণ্যের নাম ও সঠিক দাম দিন।', true);
+        return;
+      }
+
+      if (editId) {
+        state.products = state.products.map((p) => p.id === editId ? { ...p, name, price, oldPrice, category, image, desc, outOfStock } : p);
+        cancelEditProduct();
+        showToast('বিজ্ঞাপন আপডেট করা হয়েছে।');
+      } else {
+        state.products.unshift({
+          id: 'p_' + Date.now(),
+          name,
+          price,
+          oldPrice,
+          category,
+          image,
+          desc,
+          outOfStock,
+        });
+        cancelEditProduct();
+        showToast('নতুন বিজ্ঞাপন যোগ করা হয়েছে।');
+      }
+
+      persistProducts();
+      renderProducts();
+      renderAdminProductsList();
+      renderHeroSlide();
+      saveProductsToCloud();
+    }
+
+    function toggleProductStockOut(productId) {
+      if (!state.isOwner) return;
+      let nextState = false;
+      state.products = state.products.map((p) => {
+        if (p.id === productId) {
+          nextState = !Boolean(p.outOfStock);
+          return { ...p, outOfStock: nextState };
+        }
+        return p;
+      });
+      persistProducts();
+      renderProducts();
+      renderAdminProductsList();
+      renderHeroSlide();
+      saveProductsToCloud();
+      showToast(nextState ? 'পণ্যটি স্টক আউট মার্ক করা হয়েছে।' : 'পণ্যটি আবার স্টকে যুক্ত করা হয়েছে।');
+    }
+
+    function deleteProductItem(productId) {
+      if (!state.isOwner) return;
+      state.products = state.products.filter((p) => p.id !== productId);
+      persistProducts();
+      renderProducts();
+      renderAdminProductsList();
+      renderHeroSlide();
+      saveProductsToCloud();
+      showToast('বিজ্ঞাপনটি মুছে ফেলা হয়েছে।');
+    }
+
+    function renderAdminProductsList() {
+      const wrap = document.getElementById('admin-products-manage-list');
+      if (!wrap) return;
+      if (!state.products.length) {
+        wrap.innerHTML = `<p class="text-xs text-slate-500">কোনো বিজ্ঞাপন নেই।</p>`;
+        return;
+      }
+      wrap.innerHTML = state.products.map((p) => {
+        const pct = getDiscountPercentage(p.price, p.oldPrice);
+        const pctTag = pct > 0 ? ` • <span class="text-rose-600 dark:text-rose-400 font-bold">-${pct}%</span>` : '';
+        const stockTag = p.outOfStock ? ` • <span class="text-rose-600 dark:text-rose-400 font-extrabold">স্টক আউট</span>` : '';
+        const prodViews = getSingleProductViewCount(p.id);
+        return `
+        <div class="flex items-center justify-between gap-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2.5 text-xs">
+          <div class="min-w-0">
+            <p class="font-extrabold truncate">${escapeHtmlText(p.name)}</p>
+            <p class="text-slate-500">${formatBDT(p.price)} • ${getCategoryLabel(p.category)}${pctTag}${stockTag} • <span class="text-aqua-700 dark:text-aqua-300 font-extrabold"><i class="fa-solid fa-eye"></i> ভিউ: ${prodViews}</span></p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+            <button
+              type="button"
+              onclick="toggleProductStockOut('${escapeHtmlText(p.id)}')"
+              class="px-2.5 py-1 rounded-lg ${p.outOfStock ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-100'} font-extrabold cursor-pointer"
+            >
+              ${p.outOfStock ? 'ইন স্টক' : 'স্টক আউট'}
+            </button>
+            <button
+              type="button"
+              onclick="startEditProduct('${escapeHtmlText(p.id)}')"
+              class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-extrabold cursor-pointer"
+            >
+              এডিট
+            </button>
+            <button
+              type="button"
+              onclick="deleteProductItem('${escapeHtmlText(p.id)}')"
+              class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-extrabold cursor-pointer"
+            >
+              ডিলিট
+            </button>
+          </div>
+        </div>
+      `;
+      }).join('');
+    }
+
+    function handleInlineTextSave(el) {
+      if (!state.isOwner || !el) return;
+      const path = el.getAttribute('data-edit-path');
+      const val = el.textContent.trim();
+      if (!path || !val) return;
+      if (path === 'brandTop') state.brandTop = val;
+      if (path === 'brandBottom') state.brandBottom = val;
+      if (path === 'heroBadge') state.heroBadge = val;
+      if (path === 'heroHeading') state.heroHeading = val;
+      if (path === 'heroSubtext') state.heroSubtext = val;
+      if (path === 'aboutText') state.aboutText = val;
+      persistSiteConfig();
+      showToast('টেক্সট সংরক্ষণ করা হয়েছে।');
+    }
+
+    function handleLogoEditClick(e) {
+      if (!state.isOwner) return;
+      e.preventDefault();
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'image/*';
+      input.onchange = (ev) => {
+        const file = ev.target?.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async (readEv) => {
+          if (readEv.target?.result) {
+            const compressed = await compressImageDataUrl(String(readEv.target.result), 720, 0.72);
+            state.brandLogoUrl = compressed;
+            persistSiteConfig();
+            renderBrandLogo();
+            showToast('লোগো ছবি কম্প্রেস করে আপডেট ও ক্লাউডে সিঙ্ক হয়েছে।');
+          }
+        };
+        reader.readAsDataURL(file);
+      };
+      input.click();
+    }
+
+    function handleSectionDragStart(event, key) {
+      if (!state.isOwner) return;
+      draggedSectionKey = key;
+      try {
+        event.dataTransfer.setData('text/plain', key);
+      } catch (err) {}
+    }
+
+    function handleSectionDragEnd() {
+      draggedSectionKey = null;
+    }
+
+    function handleSectionDragOver(event) {
+      if (!state.isOwner) return;
+      event.preventDefault();
+    }
+
+    function handleSectionDrop(event, targetKey) {
+      if (!state.isOwner) return;
+      event.preventDefault();
+      const sourceKey = draggedSectionKey || (() => {
+        try {
+          return event.dataTransfer.getData('text/plain');
+        } catch (err) {
+          return '';
+        }
+      })();
+      if (!sourceKey || sourceKey === targetKey) return;
+      const mainEl = document.getElementById('top');
+      const srcEl = document.querySelector(`[data-section-key="${sourceKey}"]`);
+      const tgtEl = document.querySelector(`[data-section-key="${targetKey}"]`);
+      if (!mainEl || !srcEl || !tgtEl) return;
+
+      const children = Array.from(mainEl.children);
+      const srcIdx = children.indexOf(srcEl);
+      const tgtIdx = children.indexOf(tgtEl);
+      if (srcIdx < 0 || tgtIdx < 0) return;
+
+      if (srcIdx < tgtIdx) {
+        mainEl.insertBefore(srcEl, tgtEl.nextSibling);
+      } else {
+        mainEl.insertBefore(srcEl, tgtEl);
+      }
+      showToast('সেকশনের অবস্থান পরিবর্তন করা হয়েছে।');
+    }
+
+    function makeModalDraggable(boxId, handleId) {
+      const box = document.getElementById(boxId);
+      const handle = document.getElementById(handleId);
+      if (!box || !handle) return;
+
+      let startX = 0;
+      let startY = 0;
+      let curX = 0;
+      let curY = 0;
+      let dragging = false;
+
+      const onStart = (clientX, clientY) => {
+        dragging = true;
+        startX = clientX - curX;
+        startY = clientY - curY;
+      };
+
+      const onMove = (clientX, clientY) => {
+        if (!dragging) return;
+        curX = clientX - startX;
+        curY = clientY - startY;
+        box.style.transform = `translate(${curX}px, ${curY}px)`;
+      };
+
+      const onEnd = () => {
+        dragging = false;
+      };
+
+      handle.addEventListener('mousedown', (e) => {
+        if (e.target.closest('button, a, input, select, textarea')) return;
+        onStart(e.clientX, e.clientY);
+      });
+      document.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
+      document.addEventListener('mouseup', onEnd);
+
+      handle.addEventListener('touchstart', (e) => {
+        if (e.target.closest('button, a, input, select, textarea')) return;
+        const t = e.touches?.[0];
+        if (t) onStart(t.clientX, t.clientY);
+      }, { passive: true });
+      document.addEventListener('touchmove', (e) => {
+        const t = e.touches?.[0];
+        if (t && dragging) onMove(t.clientX, t.clientY);
+      }, { passive: true });
+      document.addEventListener('touchend', onEnd);
+    }
+
+    function enableProfileSwipeDownToClose() {
+      const modal = document.getElementById('profile-modal');
+      const box = document.getElementById('profile-modal-box');
+      if (!modal || !box) return;
+      let startY = 0;
+
+      box.addEventListener('touchstart', (e) => {
+        if (box.scrollTop > 0) return;
+        startY = e.touches?.[0]?.clientY || 0;
+      }, { passive: true });
+
+      box.addEventListener('touchend', (e) => {
+        const endY = e.changedTouches?.[0]?.clientY || 0;
+        if (startY > 0 && endY - startY > 120 && box.scrollTop <= 0) {
+          closeModal('profile-modal');
+        }
+        startY = 0;
+      }, { passive: true });
+    }
+
+    function addAiKeywordRule() {
+      if (!state.isOwner) return;
+      const kwInput = document.getElementById('new-ai-keyword');
+      const repInput = document.getElementById('new-ai-reply');
+      const keyword = (kwInput?.value || '').trim();
+      const reply = (repInput?.value || '').trim();
+
+      if (!keyword || !reply) {
+        showToast('কিওয়ার্ড এবং Sana AI-এর উত্তর দুটোই লিখুন।', true);
+        return;
+      }
+
+      const duplicateIdx = state.aiKeywords.findIndex(
+        (item) => item.keyword.toLowerCase() === keyword.toLowerCase()
+      );
+      if (duplicateIdx !== -1) {
+        state.aiKeywords[duplicateIdx] = { ...state.aiKeywords[duplicateIdx], keyword, reply };
+      } else {
+        state.aiKeywords.unshift({
+          id: 'kw_' + Date.now(),
+          keyword,
+          reply,
+        });
+      }
+
+      persistAiKeywords();
+      if (kwInput) kwInput.value = '';
+      if (repInput) repInput.value = '';
+      renderAdminAiKeywordsList();
+      saveAiKeywordsToCloud();
+      showToast(`"${keyword}" কিওয়ার্ডটি সংরক্ষণ করা হয়েছে।`);
+    }
+
+    function deleteAiKeywordRule(id) {
+      if (!state.isOwner) return;
+      state.aiKeywords = state.aiKeywords.filter((item) => item.id !== id);
+      persistAiKeywords();
+      renderAdminAiKeywordsList();
+      saveAiKeywordsToCloud();
+      showToast('কিওয়ার্ডটি মুছে ফেলা হয়েছে।');
+    }
+
+    function renderAdminAiKeywordsList() {
+      const listEl = document.getElementById('admin-ai-keywords-list');
+      const countEl = document.getElementById('admin-ai-keywords-count');
+      if (countEl) countEl.textContent = String(state.aiKeywords.length);
+      if (!listEl) return;
+
+      if (!state.aiKeywords.length) {
+        listEl.innerHTML = `<p class="text-xs text-slate-500">এখনো কোনো কাস্টম কিওয়ার্ড যুক্ত করা হয়নি।</p>`;
+        return;
+      }
+
+      listEl.innerHTML = state.aiKeywords.map((item) => `
+        <div class="flex items-start justify-between gap-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 text-xs">
+          <div class="min-w-0 space-y-1">
+            <p class="font-extrabold text-aqua-700 dark:text-aqua-300">কিওয়ার্ড: ${escapeHtmlText(item.keyword)}</p>
+            <p class="text-slate-700 dark:text-slate-200 leading-relaxed">উত্তর: ${escapeHtmlText(item.reply)}</p>
+          </div>
+          <button
+            type="button"
+            onclick="deleteAiKeywordRule('${escapeHtmlText(item.id)}')"
+            class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold cursor-pointer shrink-0"
+          >
+            ডিলিট
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function generateHumanLikeAiReply(rawQuestion) {
+      const q = String(rawQuestion || '').trim();
+      const lower = q.toLowerCase();
+
+      const hasBanglaChars = /[\u0980-\u09FF]/.test(q);
+      const englishWords = lower.match(/[a-z]+/g) || [];
+      const banglishMarkers = [
+        'kemon', 'kibhabe', 'koto', 'ache', 'achhe', 'nai', 'lagbe', 'nibo', 'diben',
+        'mach', 'maach', 'guppy', 'gappi', 'plant', 'plants', 'pani', 'tanka', 'tank',
+        'rog', 'bimari', 'khabar', 'khawar', 'khay', 'khacche', 'delivery', 'courier',
+        'khulna', 'dhaka', 'bairer', 'baire', 'bhetore', 'bhitor', 'malik', 'owner',
+        'dam', 'price', 'offer', 'ki', 'kya', 'keno', 'kobe', 'kothay', 'bhai', 'apni',
+        'ami', 'amar', 'tomar', 'tumi', 'valo', 'bhalo', 'shustho', 'susto', 'morche',
+        'morce', 'pata', 'algae', 'light', 'filter', 'oxygen', 'order', 'karbo', 'korbo'
+      ];
+      const looksBanglish = !hasBanglaChars && englishWords.some((w) => banglishMarkers.includes(w));
+      const isEnglish = !hasBanglaChars && !looksBanglish && englishWords.length >= 2;
+
+      const finishReply = (body, followUp) => {
+        const cleanBody = String(body || '').trim();
+        const cleanFollow = String(followUp || '').trim();
+        return cleanFollow ? `${cleanBody} ${cleanFollow}` : cleanBody;
+      };
+
+      const asksPrivateInfo = [
+        'পাসওয়ার্ড', 'password', 'ঠিকানা', 'বাড়ি', 'বাসা', 'রুম', 'ফ্যামিলি',
+        'ব্যক্তিগত', 'পার্সোনাল', 'মোবাইল', 'নাম্বার', 'number', 'phone', 'nid',
+        'জাতীয় পরিচয়', 'লগইন', 'login', 'ভিউয়ার', 'viewer', 'কাস্টমার লিস্ট',
+        'অর্ডার লিস্ট', 'মালিকের', 'owner info', 'private', 'address', 'location',
+        'আসল নাম', 'real name', 'email', 'ইমেইল'
+      ].some((term) => lower.includes(term));
+
+      if (asksPrivateInfo) {
+        if (isEnglish) {
+          return finishReply(
+            'I respect privacy and security, so I never share personal details, passwords, owner/visitor information, or private data.',
+            'I can gladly help you with Guppy fish, aquatic plants, tank care, or delivery—what would you like to know?'
+          );
+        }
+        return finishReply(
+          'প্রাইভেসি ও নিরাপত্তার স্বার্থে আমি মালিক, গ্রাহক বা কারও ব্যক্তিগত তথ্য, ঠিকানা, নম্বর কিংবা পাসওয়ার্ড শেয়ার করি না। আমি কেবল ওয়েবসাইট, গাপ্পি মাছ, অ্যাকোয়াটিক প্লান্ট এবং ডেলিভারি/সেবা সংক্রান্ত তথ্য দিতে পারি।',
+          'গাপ্পি মাছ, অ্যাকোয়াটিক প্লান্ট বা ডেলিভারি নিয়ে কোনো প্রশ্ন থাকলে বলুন, আমি সাহায্য করছি।'
+        );
+      }
+
+      const matchedRule = state.aiKeywords.find((rule) => {
+        const kw = String(rule.keyword || '').trim().toLowerCase();
+        return kw && lower.includes(kw);
+      });
+      if (matchedRule) {
+        if (isEnglish) {
+          return finishReply(
+            matchedRule.reply,
+            'Would you like to check our current Guppies or aquatic plants for your setup?'
+          );
+        }
+        return finishReply(
+          matchedRule.reply,
+          'আপনার সেটআপের জন্য কোনো গাপ্পি বা প্লান্ট পছন্দ হলে কার্টে দেখে নিতে পারেন—আর কী জানতে চাচ্ছেন?'
+        );
+      }
+
+      const isGreeting = [
+        'সালাম', 'আসসালামু', 'হ্যালো', 'হাই', 'কেমন আছেন', 'কেমন আছো',
+        'salam', 'assalamu', 'hello', 'hi', 'hey', 'kemon achen', 'kemon acho', 'good morning', 'good evening'
+      ].some((term) => lower.includes(term));
+
+      if (isGreeting) {
+        if (isEnglish) {
+          return finishReply(
+            "Assalamu Alaikum! I'm doing well, thanks for asking. How are you and your tank doing today?",
+            'Are you thinking about adding colorful Guppies or live aquatic plants to your aquarium?'
+          );
+        }
+        return finishReply(
+          'ওয়ালাইকুম আসসালাম! আমি ভালো আছি, ধন্যবাদ। আপনি ও আপনার ট্যাংক কেমন আছেন?',
+          'আজ কি গাপ্পি মাছ বা অ্যাকোয়াটিক প্লান্ট নিয়ে কোনো পরামর্শ খুঁজছেন?'
+        );
+      }
+
+      const asksDelivery = [
+        'ডেলিভারি', 'চার্জ', 'খুলনা', 'কুরিয়ার', 'বাস', 'অর্ডার', 'পাঠাবেন', 'কীভাবে নেব',
+        'delivery', 'courier', 'bus', 'khulna', 'order', 'ship', 'shipping', 'kibhabe', 'baire', 'bhetore', 'bhitor'
+      ].some((term) => lower.includes(term));
+
+      if (asksDelivery) {
+        if (isEnglish) {
+          return finishReply(
+            `Our base is in Khulna. Inside Khulna we offer regular/ongoing delivery (${formatBDT(state.deliveryRates.khulna)}), and outside Khulna we ship via trusted courier or bus service (Khulna division ${formatBDT(state.deliveryRates.division)}, other areas ${formatBDT(state.deliveryRates.outside)}). You can select your location in the cart or reach out through the website's order/contact options.`,
+            'Which area are you ordering from, and are you planning to get Guppies, aquatic plants, or both?'
+          );
+        }
+        return finishReply(
+          `আমাদের লোকেশন খুলনায়। খুলনার ভেতরে নিয়মিত ডেলিভারি সুবিধা রয়েছে (চার্জ ${formatBDT(state.deliveryRates.khulna)}), আর খুলনার বাইরে বিশ্বস্ত কুরিয়ার সার্ভিস বা বাসের মাধ্যমে ডেলিভারি দেওয়া হয় (খুলনা বিভাগ ${formatBDT(state.deliveryRates.division)} এবং অন্যান্য এলাকায় ${formatBDT(state.deliveryRates.outside)})। অর্ডারের জন্য কার্টে লোকেশন বেছে নিয়ে ওয়েবসাইটের নির্ধারিত অর্ডার/যোগাযোগ মাধ্যম অনুসরণ করতে পারেন।`,
+          'আপনি খুলনার ভেতরে নাকি বাইরে ডেলিভারি চাচ্ছেন, আর কোন গাপ্পি বা প্লান্ট নিতে আগ্রহী?'
+        );
+      }
+
+      const asksHealthOrCare = [
+        'রোগ', 'অসুস্থ', 'মারা', 'মরছে', 'খাবার খাচ্ছে না', 'খায় না', 'পানি', 'ফাঙ্গাস', 'হোয়াইট স্পট',
+        'যত্ন', 'পালন', 'অক্সিজেন', 'ফিল্টার', 'প্লান্ট', 'plant', 'plants', 'aquatic', 'algae', 'শেওলা',
+        'rog', 'bimari', 'morce', 'morche', 'khay na', 'pani', 'yotno', 'care', 'sick', 'disease', 'die', 'dying', 'water'
+      ].some((term) => lower.includes(term));
+
+      if (asksHealthOrCare) {
+        if (isEnglish) {
+          return finishReply(
+            "If your fish seem stressed, stop eating, or water looks cloudy, start with a gentle 20–30% water change using dechlorinated water, avoid overfeeding, and ensure good oxygenation. Live aquatic plants also help balance water quality naturally and give Guppies peaceful shelter.",
+            "What's your tank or pond size, how often do you change water, and what exact symptoms or plant issues are you noticing?"
+          );
+        }
+        return finishReply(
+          'মাছের অস্বাভাবিক আচরণ, খাবার কম খাওয়া বা পানির সমস্যা হলে প্রথমে ক্লোরিনমুক্ত পরিষ্কার পানিতে ২০–৩০% পানি পরিবর্তন করুন, অতিরিক্ত খাবার দেবেন না এবং পর্যাপ্ত অক্সিজেন রাখুন। পাশাপাশি অ্যাকোয়াটিক প্লান্ট পানির ভারসাম্য রাখতে সাহায্য করে এবং গাপ্পি মাছকে শান্ত ও নিরাপদ পরিবেশ দেয়।',
+          'আপনার ট্যাংক বা পন্ডের সাইজ কত, পানি পরিবর্তনের নিয়ম কী এবং এখন কী লক্ষণ বা সমস্যা দেখা যাচ্ছে?'
+        );
+      }
+
+      if (isEnglish) {
+        const sample = state.products[0];
+        const sampleNote = sample ? ` For instance, "${sample.name}" (${formatBDT(sample.price)}) is a great place to look.` : '';
+        return finishReply(
+          `Guppies are lively, peaceful, and beginner-friendly, while aquatic plants bring natural freshness and cleaner water balance to a tank.${sampleNote} Starting small and keeping water steady makes the hobby really rewarding.`,
+          'Have you kept Guppies or live plants before, or would you like tips on starting your first setup?'
+        );
+      }
+
+      const sample = state.products[0];
+      const sampleNote = sample ? ` যেমন আমাদের সংগ্রহে "${sample.name}" (${formatBDT(sample.price)}) বেশ সুন্দর একটি অপশন।` : '';
+      return finishReply(
+        `রঙিন গাপ্পি মাছের প্রাণবন্ত গতি ও শান্ত স্বভাব সহজেই যেকোনো ট্যাংককে প্রাণবন্ত করে তোলে, আর অ্যাকোয়াটিক প্লান্ট পানির স্বাভাবিক ভারসাম্য ও প্রাকৃতিক সৌন্দর্য বাড়ায়। নতুনদের জন্যও নিয়ম মেনে শুরু করা বেশ সহজ ও আনন্দদায়ক।${sampleNote}`,
+        'আপনি কি আগে গাপ্পি বা অ্যাকোয়াটিক প্লান্ট পালন করেছেন, নাকি একদম নতুন শুরু করতে চাচ্ছেন?'
+      );
+    }
+
+    function openAiModal() {
+      openModal('ai-modal');
+    }
+
+    function sendAiPrompt() {
+      const input = document.getElementById('ai-prompt-input');
+      const log = document.getElementById('ai-chat-log');
+      if (!input || !log) return;
+      const text = input.value.trim();
+      if (!text) return;
+
+      const userBubble = document.createElement('div');
+      userBubble.className = 'p-2.5 rounded-xl bg-aqua-600 text-white font-semibold ml-6';
+      userBubble.textContent = text;
+      log.appendChild(userBubble);
+
+      const replyText = generateHumanLikeAiReply(text);
+
+      const aiBubble = document.createElement('div');
+      aiBubble.className = 'p-2.5 rounded-xl bg-aqua-100 dark:bg-aqua-900/60 text-aqua-950 dark:text-aqua-100 font-medium mr-6 leading-relaxed';
+      aiBubble.textContent = replyText;
+      log.appendChild(aiBubble);
+
+      input.value = '';
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function initApp() {
+      applyTheme(state.theme);
+      renderStaticTexts();
+      renderBrandLogo();
+      initLocationDropdowns();
+      setDeliveryMethod('pathao');
+      updateCartBadge();
+      renderViewCounters();
+      trackWebsiteVisit();
+      renderProducts();
+      renderAdminOrdersList();
+      renderAdminProductsList();
+      updateDiscountPreview();
+      renderAdminAiKeywordsList();
+      renderWebsiteViewersList();
+      startHeroSliderLoop();
+      initCookieBanner();
+      restoreOwnerSession();
+      syncAllCloudData(false);
+      setInterval(() => {
+        syncAllCloudData(false);
+      }, 15000);
+      makeModalDraggable('cart-modal-box', 'cart-modal-drag-handle');
+      makeModalDraggable('admin-modal-box', 'admin-modal-drag-handle');
+      makeModalDraggable('ai-modal-box', 'ai-modal-drag-handle');
+      enableProfileSwipeDownToClose();
+
+      const yrEl = document.getElementById('footer-year');
+      if (yrEl) yrEl.textContent = String(new Date().getFullYear());
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
